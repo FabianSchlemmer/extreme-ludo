@@ -1,15 +1,15 @@
-package game;
+package extremeludo;
 
 import com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application;
 import com.badlogic.gdx.backends.lwjgl3.Lwjgl3ApplicationConfiguration;
 
 public class Main {
-
     public static void main(String[] args) {
         Lwjgl3ApplicationConfiguration config = new Lwjgl3ApplicationConfiguration();
         config.setTitle("Extreme Ludo");
         config.setWindowedMode(800, 600);
 
-        new Lwjgl3Application(new App(), config);
+        new Lwjgl3Application(new ExtremeLudo(), config);
     }
 }
+
