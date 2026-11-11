@@ -1,0 +1,71 @@
+package extremeludo.model;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+
+public class Tile {
+    // Player 1 starts top left, Player 2 top right, Player 3 bottom left, Player 4 bottom right
+    public enum Type {
+        NORMAL,
+        P1_START,
+        P1_EXCLUSIVE,
+        P2_START,
+        P2_EXCLUSIVE,
+        P3_START,
+        P3_EXCLUSIVE,
+        P4_START,
+        P4_EXCLUSIVE
+    }
+
+    private final Type type;
+    private final int x;
+    private final int y;
+    private List<Tile> previous;
+    private List<Tile> next;
+
+    public Tile(Type type, int x, int y) {
+        this.type = type;
+        this.x = x;
+        this.y = y;
+        previous = new ArrayList<>();
+        next = new ArrayList<>();
+    }
+
+    public Type getType() {
+        return type;
+    }
+
+    public int getX() {
+        return x;
+    }
+
+    public int getY() {
+        return y;
+    }
+
+    public List<Tile> getNext() {
+        return Collections.unmodifiableList(next);
+    }
+
+    public List<Tile> getPrevious() {
+        return Collections.unmodifiableList(previous);
+    }
+
+    public void connectNext(Tile tile) {
+        next.add(tile);
+    }
+
+    public void connectPrevious(Tile tile) {
+        previous.add(tile);
+    }
+
+    public boolean hasConnectionTo(Tile tile) {
+        return previous.contains(tile) || next.contains(tile);
+    }
+
+    public boolean isExclusive() {
+        return type == Type.P1_EXCLUSIVE || type == Type.P2_EXCLUSIVE ||
+                type == Type.P3_EXCLUSIVE || type == Type.P4_EXCLUSIVE;
+    }
+}
