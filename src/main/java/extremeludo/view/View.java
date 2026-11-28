@@ -16,7 +16,6 @@ public class View implements Disposable, ModelObserver {
     private final Palette palette;
     private ShapeRenderer shapes;
     private List<PieceView> pieces;
-    private final float spacing;
     private final float radius;
     private final float borderThickness;
     private final float connectionThickness;
@@ -26,11 +25,20 @@ public class View implements Disposable, ModelObserver {
         palette = new PaletteBuilder().build();
         shapes = new ShapeRenderer();
         pieces = new ArrayList<>();
-        spacing = Gdx.graphics.getHeight()/(float)(Board.HEIGHT + 1);
-        radius = spacing/3;
+        radius = getSpacing()/3;
         borderThickness = 4;
         connectionThickness = 7;
         model.registerObserver(this);
+    }
+
+    // Convert from Board space to Screen space
+    public static float getScreenX(int x) {
+        return (x + 1) * getSpacing();
+    }
+
+    // Convert from Board space to Screen space
+    public static float getScreenY(int y) {
+        return Gdx.graphics.getHeight() - (y + 1) * getSpacing();
     }
 
     public void update() {
@@ -106,13 +114,7 @@ public class View implements Disposable, ModelObserver {
         }
     }
 
-    // Convert from Board space to Screen space
-    private float getScreenX(int x) {
-        return (x + 1) * spacing;
-    }
-
-    // Convert from Board space to Screen space
-    private float getScreenY(int y) {
-        return Gdx.graphics.getHeight() - (y + 1) * spacing;
+    private static float getSpacing() {
+        return Gdx.graphics.getHeight()/(float)(Board.HEIGHT + 1);
     }
 }

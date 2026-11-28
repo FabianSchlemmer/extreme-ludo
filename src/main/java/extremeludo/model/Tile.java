@@ -47,7 +47,11 @@ public class Tile {
 
     public Piece getOccupant() { return occupant; }
 
-    public void setOccupant(Piece piece) { occupant = piece; }
+    public void setOccupant(Piece piece) {
+        occupant = piece;
+        piece.setX(x);
+        piece.setY(y);
+    }
 
     public List<Tile> getNext() {
         return Collections.unmodifiableList(next);
