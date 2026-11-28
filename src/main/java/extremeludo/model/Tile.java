@@ -23,6 +23,7 @@ public class Tile {
     private final int y;
     private List<Tile> previous;
     private List<Tile> next;
+    private Piece occupant;
 
     public Tile(Type type, int x, int y) {
         this.type = type;
@@ -43,6 +44,10 @@ public class Tile {
     public int getY() {
         return y;
     }
+
+    public Piece getOccupant() { return occupant; }
+
+    public void setOccupant(Piece piece) { occupant = piece; }
 
     public List<Tile> getNext() {
         return Collections.unmodifiableList(next);

@@ -5,14 +5,17 @@ import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import com.badlogic.gdx.utils.Disposable;
 import com.badlogic.gdx.utils.ScreenUtils;
-import extremeludo.model.Board;
-import extremeludo.model.Model;
-import extremeludo.model.Tile;
+import extremeludo.model.*;
+
+import java.util.ArrayList;
+import java.util.List;
 
 
-public class View implements Disposable {
+public class View implements Disposable, ModelObserver {
     private final Model model;
+    private final Palette palette;
     private ShapeRenderer shapes;
+    private List<PieceView> pieces;
     private final float spacing;
     private final float radius;
     private final float borderThickness;
@@ -20,11 +23,14 @@ public class View implements Disposable {
 
     public View(Model model) {
         this.model = model;
+        palette = new PaletteBuilder().build();
         shapes = new ShapeRenderer();
+        pieces = new ArrayList<>();
         spacing = Gdx.graphics.getHeight()/(float)(Board.HEIGHT + 1);
         radius = spacing/3;
         borderThickness = 4;
         connectionThickness = 7;
+        model.registerObserver(this);
     }
 
     public void update() {
@@ -52,6 +58,8 @@ public class View implements Disposable {
             shapes.circle(screenX, screenY, radius);
         }
 
+        for (PieceView piece : pieces) { piece.display(shapes); }
+
         shapes.end();
     }
 
@@ -60,6 +68,12 @@ public class View implements Disposable {
         shapes.dispose();
     }
 
+    @Override
+    public void onPieceSpawn(Piece piece) {
+        pieces.add(new PieceView(piece, palette.getPlayerColor(piece.getOwner())));
+    }
+
+    // TODO: refactor into palette
     private Color inferTileColor(Tile tile) {
         switch (tile.getType()) {
             case P1_START -> {
