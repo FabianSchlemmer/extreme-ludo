@@ -21,6 +21,9 @@ public class ExtremeLudo extends ApplicationAdapter {
         view.registerInputListener(controller);
         // TODO: for testing
         model.createPiece(PlayerId.P1, model.getBoard().getTile(4, 0));
+        model.createPiece(PlayerId.P1, model.getBoard().getTile(10, 4));
+        model.createPiece(PlayerId.P2, model.getBoard().getTile(4, 10));
+        model.rollDie();
     }
 
     @Override

@@ -4,11 +4,15 @@ import com.badlogic.gdx.Gdx;
 import extremeludo.model.*;
 import extremeludo.view.InputListener;
 
-public class Controller implements InputListener {
+public class Controller implements ModelObserver, InputListener {
     private final Model model;
+    private Piece selectedPiece;
+    private PlayerId currentPlayer;
+    private int rolled;
 
     public Controller(Model model) {
         this.model = model;
+        model.registerObserver(this);
     }
 
     public void update() {
@@ -17,12 +21,34 @@ public class Controller implements InputListener {
     }
 
     @Override
-    public void onPieceClick(Piece piece) {
+    public void onPieceSpawn(Piece piece) {}
 
+    @Override
+    public void onDieRoll(PlayerId player, int result) {
+        currentPlayer = player;
+        rolled = result;
+    }
+
+    @Override
+    public void onPieceClick(Piece piece) {
+        if (rolled == 0 || piece.getOwner() != currentPlayer) return;
+
+        if (selectedPiece != null) selectedPiece.deselect();
+
+        if (selectedPiece == piece) selectedPiece = null;
+        else {
+            piece.select();
+            selectedPiece = piece;
+        }
     }
 
     @Override
     public void onTileClick(Tile tile) {
-
+        if (rolled == 0 || selectedPiece == null) return;
+        if (selectedPiece.tryMoveTo(tile)) {
+            rolled = 0;
+            selectedPiece.deselect();
+            selectedPiece = null;
+        }
     }
 }

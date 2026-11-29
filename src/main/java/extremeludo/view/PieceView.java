@@ -16,12 +16,14 @@ public class PieceView implements PieceObserver {
     };
     private Piece piece;
     private Color color;
+    private Color outlineColor;
     private float x;
     private float y;
 
     public PieceView(Piece piece, Color color) {
         this.piece = piece;
         this.color = color;
+        outlineColor = Color.BLACK;
         piece.registerObserver(this);
         updatePosition();
     }
@@ -30,7 +32,18 @@ public class PieceView implements PieceObserver {
 
     @Override
     public void onMove(int prevX, int prevY) {
+        x = View.getScreenX(piece.getX());
+        y = View.getScreenY(piece.getY());
+    }
 
+    @Override
+    public void onSelect() {
+        outlineColor = Color.GOLD;
+    }
+
+    @Override
+    public void onDeselect() {
+        outlineColor = Color.BLACK;
     }
 
     @Override
@@ -39,7 +52,7 @@ public class PieceView implements PieceObserver {
     }
 
     public void display(ShapeRenderer shapes) {
-        shapes.setColor(Color.BLACK);
+        shapes.setColor(outlineColor);
         shapes.triangle(x + TRIANGLE_POINTS[0][0], y + TRIANGLE_POINTS[0][1] + 3,
                         x + TRIANGLE_POINTS[1][0] - 3, y + TRIANGLE_POINTS[1][1] - 2,
                         x + TRIANGLE_POINTS[2][0] + 3, y + TRIANGLE_POINTS[2][1] - 2);

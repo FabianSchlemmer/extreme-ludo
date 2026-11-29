@@ -18,6 +18,7 @@ public class Tile {
         P4_EXCLUSIVE
     }
 
+    private Board parentBoard;
     private final Type type;
     private final int x;
     private final int y;
@@ -25,7 +26,8 @@ public class Tile {
     private List<Tile> next;
     private Piece occupant;
 
-    public Tile(Type type, int x, int y) {
+    public Tile(Board board, Type type, int x, int y) {
+        parentBoard = board;
         this.type = type;
         this.x = x;
         this.y = y;
@@ -51,6 +53,12 @@ public class Tile {
         occupant = piece;
         piece.setX(x);
         piece.setY(y);
+        piece.setParent(this);
+    }
+
+    public void clearOccupant() {
+        if (occupant != null) occupant.setParent(null);
+        occupant = null;
     }
 
     public List<Tile> getNext() {
@@ -77,4 +85,6 @@ public class Tile {
         return type == Type.P1_EXCLUSIVE || type == Type.P2_EXCLUSIVE ||
                 type == Type.P3_EXCLUSIVE || type == Type.P4_EXCLUSIVE;
     }
+
+    protected Board getBoard() { return parentBoard; }
 }

@@ -96,6 +96,9 @@ public class View extends InputAdapter implements Disposable, ModelObserver {
     }
 
     @Override
+    public void onDieRoll(PlayerId player, int result) {}
+
+    @Override
     public boolean touchDown(int screenX, int screenY, int pointer, int button) {
         // Convert from Gdx Screen space to 2D world space
         screenY = Gdx.graphics.getHeight() - screenY;
