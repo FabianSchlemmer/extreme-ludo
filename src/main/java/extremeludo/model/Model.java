@@ -13,9 +13,7 @@ public class Model {
         observers = new ArrayList<>();
     }
 
-    public void update() {
-
-    }
+    public void update() {}
 
     public void registerObserver(ModelObserver observer) { observers.add(observer); }
 
@@ -26,13 +24,13 @@ public class Model {
     public void createPiece(PlayerId player, Tile tile) {
         Piece piece = new Piece(player);
         tile.setOccupant(piece);
-        for (ModelObserver observer : observers) { observer.onPieceSpawn(piece); }
+        for (ModelObserver observer : observers) observer.onPieceSpawn(piece);
     }
 
     // TODO: for testing
     public void rollDie() {
         rolled = 4;
-        for (ModelObserver observer : observers) { observer.onDieRoll(PlayerId.P1, 4); }
+        for (ModelObserver observer : observers) observer.onDieRoll(PlayerId.P1, 4);
     }
 
     public int getRoll() { return rolled; }

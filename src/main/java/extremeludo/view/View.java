@@ -18,7 +18,7 @@ public class View extends InputAdapter implements Disposable, ModelObserver {
     private final Palette palette;
     private ShapeRenderer shapes;
     private List<PieceView> pieces;
-    private List<InputListener> listeners;
+    private List<ViewObserver> observers;
     private final float radius;
     private final float borderThickness;
     private final float connectionThickness;
@@ -28,7 +28,7 @@ public class View extends InputAdapter implements Disposable, ModelObserver {
         palette = new PaletteBuilder().build();
         shapes = new ShapeRenderer();
         pieces = new ArrayList<>();
-        listeners = new ArrayList<>();
+        observers = new ArrayList<>();
         radius = getSpacing()/3;
         borderThickness = 4;
         connectionThickness = 7;
@@ -59,12 +59,13 @@ public class View extends InputAdapter implements Disposable, ModelObserver {
 
         shapes.begin(ShapeRenderer.ShapeType.Filled);
 
+        // TODO: refactor into a Tile view
         // Draw the connections between Tiles
         for (Tile tile : board.getTiles()) {
             for (Tile next : tile.getNext()) {
                 shapes.setColor(Color.BLACK);
                 shapes.rectLine(getScreenX(tile.getX()), getScreenY(tile.getY()),
-                        getScreenX(next.getX()), getScreenY(next.getY()), connectionThickness);
+                                getScreenX(next.getX()), getScreenY(next.getY()), connectionThickness);
             }
         }
 
@@ -88,7 +89,7 @@ public class View extends InputAdapter implements Disposable, ModelObserver {
         shapes.dispose();
     }
 
-    public void registerInputListener(InputListener listener) { listeners.add(listener); }
+    public void registerViewObserver(ViewObserver observer) { observers.add(observer); }
 
     @Override
     public void onPieceSpawn(Piece piece) {
@@ -100,18 +101,20 @@ public class View extends InputAdapter implements Disposable, ModelObserver {
 
     @Override
     public boolean touchDown(int screenX, int screenY, int pointer, int button) {
+        if (button != Input.Buttons.LEFT) return false;
+
         // Convert from Gdx Screen space to 2D world space
         screenY = Gdx.graphics.getHeight() - screenY;
-        if (button != Input.Buttons.LEFT) return false;
+
         for (PieceView piece : pieces) {
             if (piece.isOverlapping(screenX, screenY)) {
-                for (InputListener listener : listeners) listener.onPieceClick(piece.getModel());
+                for (ViewObserver listener : observers) listener.onPieceClick(piece.getModel());
                 return true;
             }
         }
         Tile tile = model.getBoard().getTile(getBoardX(screenX), getBoardY(screenY));
         if (tile != null && isTileOverlapping(tile, screenX, screenY)) {
-            for (InputListener listener : listeners) listener.onTileClick(tile);
+            for (ViewObserver observer : observers) observer.onTileClick(tile);
             return true;
         }
         return false;
@@ -157,7 +160,5 @@ public class View extends InputAdapter implements Disposable, ModelObserver {
         }
     }
 
-    private static float getSpacing() {
-        return Gdx.graphics.getHeight()/(float)(Board.HEIGHT + 1);
-    }
+    private static float getSpacing() { return Gdx.graphics.getHeight()/(float)(Board.HEIGHT + 1); }
 }

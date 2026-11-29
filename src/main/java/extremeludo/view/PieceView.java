@@ -37,19 +37,13 @@ public class PieceView implements PieceObserver {
     }
 
     @Override
-    public void onSelect() {
-        outlineColor = Color.GOLD;
-    }
+    public void onSelect() { outlineColor = Color.GOLD; }
 
     @Override
-    public void onDeselect() {
-        outlineColor = Color.BLACK;
-    }
+    public void onDeselect() { outlineColor = Color.BLACK; }
 
     @Override
-    public void onDespawn() {
-
-    }
+    public void onDespawn() {}
 
     public void display(ShapeRenderer shapes) {
         shapes.setColor(outlineColor);
@@ -57,6 +51,7 @@ public class PieceView implements PieceObserver {
                         x + TRIANGLE_POINTS[1][0] - 3, y + TRIANGLE_POINTS[1][1] - 2,
                         x + TRIANGLE_POINTS[2][0] + 3, y + TRIANGLE_POINTS[2][1] - 2);
         shapes.circle(x + TRIANGLE_POINTS[0][0], y + TRIANGLE_POINTS[0][1], HEAD_RADIUS + 2);
+
         shapes.setColor(color);
         shapes.triangle(x + TRIANGLE_POINTS[0][0], y + TRIANGLE_POINTS[0][1],
                         x + TRIANGLE_POINTS[1][0], y + TRIANGLE_POINTS[1][1],

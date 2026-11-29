@@ -57,33 +57,25 @@ public class Tile {
     }
 
     public void clearOccupant() {
-        if (occupant != null) occupant.setParent(null);
-        occupant = null;
+        if (occupant != null) {
+            occupant.setParent(null);
+            occupant = null;
+        }
     }
 
-    public List<Tile> getNext() {
-        return Collections.unmodifiableList(next);
-    }
+    public List<Tile> getNext() { return Collections.unmodifiableList(next); }
 
-    public List<Tile> getPrevious() {
-        return Collections.unmodifiableList(previous);
-    }
+    public List<Tile> getPrevious() { return Collections.unmodifiableList(previous); }
 
-    public void connectNext(Tile tile) {
-        next.add(tile);
-    }
+    public void connectNext(Tile tile) { next.add(tile); }
 
-    public void connectPrevious(Tile tile) {
-        previous.add(tile);
-    }
+    public void connectPrevious(Tile tile) { previous.add(tile); }
 
-    public boolean hasConnectionTo(Tile tile) {
-        return previous.contains(tile) || next.contains(tile);
-    }
+    public boolean hasConnectionTo(Tile tile) { return previous.contains(tile) || next.contains(tile); }
 
     public boolean isExclusive() {
         return type == Type.P1_EXCLUSIVE || type == Type.P2_EXCLUSIVE ||
-                type == Type.P3_EXCLUSIVE || type == Type.P4_EXCLUSIVE;
+               type == Type.P3_EXCLUSIVE || type == Type.P4_EXCLUSIVE;
     }
 
     protected Board getBoard() { return parentBoard; }

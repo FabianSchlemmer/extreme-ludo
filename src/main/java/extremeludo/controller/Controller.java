@@ -2,9 +2,9 @@ package extremeludo.controller;
 
 import com.badlogic.gdx.Gdx;
 import extremeludo.model.*;
-import extremeludo.view.InputListener;
+import extremeludo.view.ViewObserver;
 
-public class Controller implements ModelObserver, InputListener {
+public class Controller implements ModelObserver, ViewObserver {
     private final Model model;
     private Piece selectedPiece;
     private PlayerId currentPlayer;
@@ -45,6 +45,7 @@ public class Controller implements ModelObserver, InputListener {
     @Override
     public void onTileClick(Tile tile) {
         if (rolled == 0 || selectedPiece == null) return;
+
         if (selectedPiece.tryMoveTo(tile)) {
             rolled = 0;
             selectedPiece.deselect();

@@ -18,7 +18,8 @@ public class ExtremeLudo extends ApplicationAdapter {
         view = new View(model);
         controller = new Controller(model);
         Gdx.input.setInputProcessor(view);
-        view.registerInputListener(controller);
+        view.registerViewObserver(controller);
+
         // TODO: for testing
         model.createPiece(PlayerId.P1, model.getBoard().getTile(4, 0));
         model.createPiece(PlayerId.P1, model.getBoard().getTile(10, 4));

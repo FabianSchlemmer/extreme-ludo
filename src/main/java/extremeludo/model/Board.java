@@ -60,6 +60,7 @@ public class Board {
 
     public Tile getTile(int x, int y) {
         if (x < 0 || x >= WIDTH || y < 0 || y >= HEIGHT) return null;
+
         return board[x][y];
     }
 
@@ -69,9 +70,11 @@ public class Board {
         if (x == 5) {
             if (y > 0 && y < 5) return Tile.Type.P2_EXCLUSIVE;
             else if (y > 5 && y < 10) return Tile.Type.P4_EXCLUSIVE;
+
         } else if (y == 5) {
             if (x > 0 && x < 5) return Tile.Type.P1_EXCLUSIVE;
             else if (x > 5 && x < 10) return Tile.Type.P3_EXCLUSIVE;
+
         } else if (x == 0 && y == 4) return Tile.Type.P1_START;
         else if (x == 6 && y == 0) return Tile.Type.P2_START;
         else if (x == 10 && y == 6) return Tile.Type.P3_START;
