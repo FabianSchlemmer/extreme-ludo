@@ -1,6 +1,8 @@
 package extremeludo.view;
 
 import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.Input;
+import com.badlogic.gdx.InputAdapter;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import com.badlogic.gdx.utils.Disposable;
@@ -11,11 +13,12 @@ import java.util.ArrayList;
 import java.util.List;
 
 
-public class View implements Disposable, ModelObserver {
+public class View extends InputAdapter implements Disposable, ModelObserver {
     private final Model model;
     private final Palette palette;
     private ShapeRenderer shapes;
     private List<PieceView> pieces;
+    private List<InputListener> listeners;
     private final float radius;
     private final float borderThickness;
     private final float connectionThickness;
@@ -25,6 +28,7 @@ public class View implements Disposable, ModelObserver {
         palette = new PaletteBuilder().build();
         shapes = new ShapeRenderer();
         pieces = new ArrayList<>();
+        listeners = new ArrayList<>();
         radius = getSpacing()/3;
         borderThickness = 4;
         connectionThickness = 7;
@@ -39,6 +43,14 @@ public class View implements Disposable, ModelObserver {
     // Convert from Board space to Screen space
     public static float getScreenY(int y) {
         return Gdx.graphics.getHeight() - (y + 1) * getSpacing();
+    }
+
+    // Convert from Screen space to Board space
+    public static int getBoardX(float screenX) { return Math.round(screenX / getSpacing()) - 1; }
+
+    // Convert from Screen space to Board space
+    public static int getBoardY(float screenY) {
+        return Math.round((Gdx.graphics.getHeight() - screenY) / getSpacing()) - 1;
     }
 
     public void update() {
@@ -76,9 +88,37 @@ public class View implements Disposable, ModelObserver {
         shapes.dispose();
     }
 
+    public void registerInputListener(InputListener listener) { listeners.add(listener); }
+
     @Override
     public void onPieceSpawn(Piece piece) {
         pieces.add(new PieceView(piece, palette.getPlayerColor(piece.getOwner())));
+    }
+
+    @Override
+    public boolean touchDown(int screenX, int screenY, int pointer, int button) {
+        // Convert from Gdx Screen space to 2D world space
+        screenY = Gdx.graphics.getHeight() - screenY;
+        if (button != Input.Buttons.LEFT) return false;
+        for (PieceView piece : pieces) {
+            if (piece.isOverlapping(screenX, screenY)) {
+                for (InputListener listener : listeners) listener.onPieceClick(piece.getModel());
+                return true;
+            }
+        }
+        Tile tile = model.getBoard().getTile(getBoardX(screenX), getBoardY(screenY));
+        if (tile != null && isTileOverlapping(tile, screenX, screenY)) {
+            for (InputListener listener : listeners) listener.onTileClick(tile);
+            return true;
+        }
+        return false;
+    }
+
+    // TODO: refactor into a tile view
+    private boolean isTileOverlapping(Tile tile, float screenX, float screenY) {
+        float x = getScreenX(tile.getX());
+        float y = getScreenY(tile.getY());
+        return (x - screenX) * (x - screenX) + (y - screenY) * (y - screenY) <= radius * radius;
     }
 
     // TODO: refactor into palette

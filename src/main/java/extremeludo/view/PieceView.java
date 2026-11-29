@@ -2,10 +2,18 @@ package extremeludo.view;
 
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
+import com.badlogic.gdx.math.Intersector;
 import extremeludo.model.Piece;
 import extremeludo.model.PieceObserver;
 
 public class PieceView implements PieceObserver {
+    private final static int HEAD_RADIUS = 16;
+    // Offsets for the 3 points of the triangle from the center piece position
+    private final static int[][] TRIANGLE_POINTS = new int[][]{
+            { 0, 35 },
+            { -20, -5 },
+            { 20, -5 }
+    };
     private Piece piece;
     private Color color;
     private float x;
@@ -17,6 +25,8 @@ public class PieceView implements PieceObserver {
         piece.registerObserver(this);
         updatePosition();
     }
+
+    public Piece getModel() { return piece; }
 
     @Override
     public void onMove(int prevX, int prevY) {
@@ -30,11 +40,28 @@ public class PieceView implements PieceObserver {
 
     public void display(ShapeRenderer shapes) {
         shapes.setColor(Color.BLACK);
-        shapes.triangle(x, y + 38, x - 23, y - 7, x + 23, y - 7);
-        shapes.circle(x, y + 35, 18);
+        shapes.triangle(x + TRIANGLE_POINTS[0][0], y + TRIANGLE_POINTS[0][1] + 3,
+                        x + TRIANGLE_POINTS[1][0] - 3, y + TRIANGLE_POINTS[1][1] - 2,
+                        x + TRIANGLE_POINTS[2][0] + 3, y + TRIANGLE_POINTS[2][1] - 2);
+        shapes.circle(x + TRIANGLE_POINTS[0][0], y + TRIANGLE_POINTS[0][1], HEAD_RADIUS + 2);
         shapes.setColor(color);
-        shapes.triangle(x, y + 35, x - 20, y - 5, x + 20, y - 5);
-        shapes.circle(x, y + 35, 16);
+        shapes.triangle(x + TRIANGLE_POINTS[0][0], y + TRIANGLE_POINTS[0][1],
+                        x + TRIANGLE_POINTS[1][0], y + TRIANGLE_POINTS[1][1],
+                        x + TRIANGLE_POINTS[2][0], y + TRIANGLE_POINTS[2][1]);
+        shapes.circle(x + TRIANGLE_POINTS[0][0], y + TRIANGLE_POINTS[0][1], HEAD_RADIUS);
+    }
+
+    public boolean isOverlapping(float screenX, float screenY) {
+        // Check for overlap in the triangle part of the piece
+        return Intersector.isPointInTriangle(
+                screenX, screenY,
+                x + TRIANGLE_POINTS[0][0], y + TRIANGLE_POINTS[0][1],
+                x + TRIANGLE_POINTS[1][0], y + TRIANGLE_POINTS[1][1],
+                x + TRIANGLE_POINTS[2][0], y + TRIANGLE_POINTS[2][1]) ||
+                // Check for overlap in the head circle of the piece using pythagoras
+                (x + TRIANGLE_POINTS[0][0] - screenX) * (x + TRIANGLE_POINTS[0][0] - screenX) +
+                (y + TRIANGLE_POINTS[0][1] - screenY) * (y + TRIANGLE_POINTS[0][1] - screenY) <=
+                HEAD_RADIUS * HEAD_RADIUS;
     }
 
     /*
