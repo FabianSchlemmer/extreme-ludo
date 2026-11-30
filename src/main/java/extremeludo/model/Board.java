@@ -5,14 +5,16 @@ import java.util.Iterator;
 public class Board {
     public static final int WIDTH = 11;
     public static final int HEIGHT = 11;
+    private Model parentModel;
     private Tile[][] board = new Tile[WIDTH][HEIGHT];
 
-    public Board() {
+    public Board(Model model) {
+        parentModel = model;
         for (int y = 0; y < HEIGHT; y++) {
             for (int x = 0; x < WIDTH; x++) {
                 if ((y < 4 || y > 6) && (x < 4 || x > 6)) continue;
                 if (x == 5 && y == 5) continue;
-                board[x][y] = new Tile(inferTileType(x, y), x, y);
+                board[x][y] = new Tile(this, inferTileType(x, y), x, y);
             }
         }
         floodConnections(getTile(0, 4), getTile(1, 4));
@@ -58,16 +60,21 @@ public class Board {
 
     public Tile getTile(int x, int y) {
         if (x < 0 || x >= WIDTH || y < 0 || y >= HEIGHT) return null;
+
         return board[x][y];
     }
+
+    protected Model getModel() { return parentModel; }
 
     private Tile.Type inferTileType(int x, int y) {
         if (x == 5) {
             if (y > 0 && y < 5) return Tile.Type.P2_EXCLUSIVE;
             else if (y > 5 && y < 10) return Tile.Type.P4_EXCLUSIVE;
+
         } else if (y == 5) {
             if (x > 0 && x < 5) return Tile.Type.P1_EXCLUSIVE;
             else if (x > 5 && x < 10) return Tile.Type.P3_EXCLUSIVE;
+
         } else if (x == 0 && y == 4) return Tile.Type.P1_START;
         else if (x == 6 && y == 0) return Tile.Type.P2_START;
         else if (x == 10 && y == 6) return Tile.Type.P3_START;

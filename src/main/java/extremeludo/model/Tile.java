@@ -18,13 +18,16 @@ public class Tile {
         P4_EXCLUSIVE
     }
 
+    private Board parentBoard;
     private final Type type;
     private final int x;
     private final int y;
     private List<Tile> previous;
     private List<Tile> next;
+    private Piece occupant;
 
-    public Tile(Type type, int x, int y) {
+    public Tile(Board board, Type type, int x, int y) {
+        parentBoard = board;
         this.type = type;
         this.x = x;
         this.y = y;
@@ -44,28 +47,36 @@ public class Tile {
         return y;
     }
 
-    public List<Tile> getNext() {
-        return Collections.unmodifiableList(next);
+    public Piece getOccupant() { return occupant; }
+
+    public void setOccupant(Piece piece) {
+        occupant = piece;
+        piece.setX(x);
+        piece.setY(y);
+        piece.setParent(this);
     }
 
-    public List<Tile> getPrevious() {
-        return Collections.unmodifiableList(previous);
+    public void clearOccupant() {
+        if (occupant != null) {
+            occupant.setParent(null);
+            occupant = null;
+        }
     }
 
-    public void connectNext(Tile tile) {
-        next.add(tile);
-    }
+    public List<Tile> getNext() { return Collections.unmodifiableList(next); }
 
-    public void connectPrevious(Tile tile) {
-        previous.add(tile);
-    }
+    public List<Tile> getPrevious() { return Collections.unmodifiableList(previous); }
 
-    public boolean hasConnectionTo(Tile tile) {
-        return previous.contains(tile) || next.contains(tile);
-    }
+    public void connectNext(Tile tile) { next.add(tile); }
+
+    public void connectPrevious(Tile tile) { previous.add(tile); }
+
+    public boolean hasConnectionTo(Tile tile) { return previous.contains(tile) || next.contains(tile); }
 
     public boolean isExclusive() {
         return type == Type.P1_EXCLUSIVE || type == Type.P2_EXCLUSIVE ||
-                type == Type.P3_EXCLUSIVE || type == Type.P4_EXCLUSIVE;
+               type == Type.P3_EXCLUSIVE || type == Type.P4_EXCLUSIVE;
     }
+
+    protected Board getBoard() { return parentBoard; }
 }
