@@ -35,6 +35,17 @@ TODO Points system
 - Implement isGameOver()                                        -- DONE
 - Implement getWinner()                                         -- DONE                                              -- DONE
 
+TODO Movement onto Goal tile 
+
+NOTE for self: 
+    all below is modification in Piece.java, check with group members 
+    before implementation or adjustments.  
+
+- Detect when a piece reaches the goal tile 
+- Discard any remaining dice movements 
+- Award a point to the owner of the piece 
+- Remove the piece from the board 
+- Prevent movement after the game is over 
 
 
 
