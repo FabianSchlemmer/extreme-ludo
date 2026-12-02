@@ -10,7 +10,13 @@ TODO for GOAL tile creation
 - Add the GOAL color in View.java                               -- DONE
 - Run the application and verify the console output             -- DONE 
 
-TODO connection into GOAL tile 
+TODO connection into GOAL tile                                  -- DONE
+- Create connectGoal() in Board.java                            -- DONE
+- Call connectGoal() in the Board constructor                   -- DONE
+- Verify that four lines connect to the center tile             -- DONE
+- Verify that the goal has four previous tiles and zero         -- DONE
+  next tiles 
+
 
 NOTE for self: 
     Goal tile coordinats (5,5) 
@@ -19,3 +25,16 @@ NOTE for self:
     Green line into GOAL (6,5)
     Yellow line into GOAL (5,6)
     All have destination GOAL (5,5) 
+
+TODO Points system              
+- Add the points array                                          -- DONE
+- Add the winner variable                                       -- DONE        
+- Add the winningPoints constant                                -- DONE
+- Implement getPoints()                                         -- DONE
+- Implement awardPoints()                                       -- DONE
+- Implement isGameOver()                                        -- DONE
+- Implement getWinner()                                         -- DONE                                              -- DONE
+
+
+
+
