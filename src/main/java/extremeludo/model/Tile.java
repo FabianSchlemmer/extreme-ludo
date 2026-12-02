@@ -15,7 +15,8 @@ public class Tile {
         P3_START,
         P3_EXCLUSIVE,
         P4_START,
-        P4_EXCLUSIVE
+        P4_EXCLUSIVE,
+        GOAL
     }
 
     private Board parentBoard;
@@ -76,6 +77,10 @@ public class Tile {
     public boolean isExclusive() {
         return type == Type.P1_EXCLUSIVE || type == Type.P2_EXCLUSIVE ||
                type == Type.P3_EXCLUSIVE || type == Type.P4_EXCLUSIVE;
+    }
+
+    public boolean isGoal() {
+        return type == Type.GOAL;
     }
 
     protected Board getBoard() { return parentBoard; }

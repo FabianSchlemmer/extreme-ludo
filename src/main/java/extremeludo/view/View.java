@@ -1,5 +1,8 @@
 package extremeludo.view;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
 import com.badlogic.gdx.InputAdapter;
@@ -7,10 +10,13 @@ import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import com.badlogic.gdx.utils.Disposable;
 import com.badlogic.gdx.utils.ScreenUtils;
-import extremeludo.model.*;
 
-import java.util.ArrayList;
-import java.util.List;
+import extremeludo.model.Board;
+import extremeludo.model.Model;
+import extremeludo.model.ModelObserver;
+import extremeludo.model.Piece;
+import extremeludo.model.PlayerId;
+import extremeludo.model.Tile;
 
 
 public class View extends InputAdapter implements Disposable, ModelObserver {
@@ -153,6 +159,9 @@ public class View extends InputAdapter implements Disposable, ModelObserver {
             }
             case P4_EXCLUSIVE -> {
                 return Color.YELLOW;
+            }
+            case GOAL -> {
+                return Color.GOLD;
             }
             default -> {
                 return Color.WHITE;

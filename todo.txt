@@ -1,0 +1,21 @@
+Just a todo txt file for me to be able to keep track of my assignments, 
+what I have done and what needs to be done without having to exit VS. - Daniél
+
+TODO for GOAL tile creation 
+- Add GOAL to the Type enum in Tile.java                        -- DONE 
+- Add isGoal() in Tile.java                                     -- DONE
+- Remove the center-tile exclusion in Board.java                -- DONE
+- Add the GOAL condition in inferTileType()                     -- DONE
+- Update shouldConnect() to exclude automatic goal connections  -- DONE
+- Add the GOAL color in View.java                               -- DONE
+- Run the application and verify the console output             -- DONE 
+
+TODO connection into GOAL tile 
+
+NOTE for self: 
+    Goal tile coordinats (5,5) 
+    Red line into GOAL (4,5)
+    Blue line into GOAL (5,4)
+    Green line into GOAL (6,5)
+    Yellow line into GOAL (5,6)
+    All have destination GOAL (5,5) 
