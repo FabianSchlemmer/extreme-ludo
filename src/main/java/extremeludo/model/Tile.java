@@ -78,5 +78,14 @@ public class Tile {
                type == Type.P3_EXCLUSIVE || type == Type.P4_EXCLUSIVE;
     }
 
+    public boolean isExclusiveFor(PlayerId player) {
+        return switch (player) {
+            case P1 -> type == Type.P1_EXCLUSIVE;
+            case P2 -> type == Type.P2_EXCLUSIVE;
+            case P3 -> type == Type.P3_EXCLUSIVE;
+            case P4 -> type == Type.P4_EXCLUSIVE;
+        };
+    }
+
     protected Board getBoard() { return parentBoard; }
 }

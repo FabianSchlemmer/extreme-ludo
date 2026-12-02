@@ -27,6 +27,19 @@ public class Piece {
 
     public boolean isSelected() { return selected; }
 
+    private Tile getNextTile(Tile current) {
+        Tile normalNext = null;
+        for (Tile next : current.getNext()) {
+            if (next.isExclusiveFor(owner)) {
+                return next;
+            }
+            if (!next.isExclusive()) {
+                normalNext = next;
+            }
+        }
+        return normalNext;
+    }
+
     public boolean tryMoveTo(Tile tile) {
         Model model = parentTile.getBoard().getModel();
         int rolled = model.getRoll();
@@ -34,8 +47,8 @@ public class Piece {
 
         Tile destination = parentTile;
         while (rolled > 0) {
-            // TODO: check for a branch into the (correct) goal straight
-            destination = destination.getNext().getFirst();
+            destination = getNextTile(destination);
+            if (destination == null) return false;
             rolled--;
         }
 
