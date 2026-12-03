@@ -12,14 +12,20 @@ import extremeludo.model.Tile;
 
 public class View implements Disposable {
     private final Model model;
+    private final RollingView rollingView;
     private ShapeRenderer shapes;
     private final float spacing;
     private final float radius;
     private final float borderThickness;
     private final float connectionThickness;
 
-    public View(Model model) {
+
+    
+
+
+    public View(Model model, RollingView rollingView) {
         this.model = model;
+        this.rollingView = rollingView;
         shapes = new ShapeRenderer();
         spacing = Gdx.graphics.getHeight()/(float)(Board.HEIGHT + 1);
         radius = spacing/3;
@@ -53,6 +59,7 @@ public class View implements Disposable {
         }
 
         shapes.end();
+        rollingView.update();
     }
 
     @Override

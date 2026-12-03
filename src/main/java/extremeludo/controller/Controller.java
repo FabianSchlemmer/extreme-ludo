@@ -3,7 +3,7 @@ package extremeludo.controller;
 import com.badlogic.gdx.Gdx;
 import extremeludo.model.Model;
 
-public class Controller {
+public class Controller{
     private final Model model;
 
     public Controller(Model model) {
