@@ -5,22 +5,23 @@ import com.badlogic.gdx.Gdx;
 import extremeludo.controller.Controller;
 import extremeludo.model.PlayerId;
 import extremeludo.model.Model;
-import extremeludo.view.RollingView;
+import extremeludo.controller.RollController;
 import extremeludo.view.View;
 import extremeludo.controller.DiceController;
 
 public class ExtremeLudo extends ApplicationAdapter {
     private Model model;
-    private RollingView rollingView;
+    private RollController rollController;
     private View view;
     private DiceController diceController;
+    private Controller controller;
 
     @Override
     public void create() {
         model = new Model();
         controller = new Controller(model);
-        rollingView = new RollingView();
-        view = new View(model, rollingView);
+        rollController= new RollController();
+        view = new View(model);
         Gdx.input.setInputProcessor(view);
         view.registerViewObserver(controller);
 
@@ -28,9 +29,9 @@ public class ExtremeLudo extends ApplicationAdapter {
         model.createPiece(PlayerId.P1, model.getBoard().getTile(4, 0));
         model.createPiece(PlayerId.P1, model.getBoard().getTile(10, 4));
         model.createPiece(PlayerId.P2, model.getBoard().getTile(4, 10));
-        model.rollDie();
+        model.rollDice();
         
-        diceController = new DiceController(model, rollingView);
+        diceController = new DiceController(model, rollController);
         Gdx.input.setInputProcessor(diceController);
     }
 
@@ -38,13 +39,13 @@ public class ExtremeLudo extends ApplicationAdapter {
     public void render() {
         model.update();
         view.update();
-        rollingView.update();
+        rollController.update();
         diceController.update();
     }
 
     @Override
     public void dispose() {
         view.dispose();
-        rollingView.dispose();
+        rollController.dispose();
     }
 }

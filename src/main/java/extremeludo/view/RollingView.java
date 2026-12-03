@@ -1,4 +1,4 @@
-package extremeludo.view;
+/*package extremeludo.view;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Color;
@@ -190,4 +190,4 @@ public class RollingView implements Disposable {
     font.dispose();
    }
 }
-
+*/

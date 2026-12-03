@@ -1,7 +1,6 @@
 package extremeludo.controller;
 
 import extremeludo.model.Model;
-import extremeludo.view.RollingView;
 import com.badlogic.gdx.InputAdapter;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
@@ -10,7 +9,7 @@ import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 
 public class DiceController extends InputAdapter {
     private final Model model;
-    private final RollingView rollingView;
+    private final RollController rollController;
     private final SpriteBatch batch;
     private final BitmapFont font;
     private final ShapeRenderer shapes;
@@ -21,9 +20,9 @@ public class DiceController extends InputAdapter {
     private final float buttonRadius = 60;
 
 
-    public DiceController(Model model, RollingView rollingView) {
+    public DiceController(Model model, RollController rollController) {
         this.model = model;
-        this.rollingView = rollingView;
+        this.rollController = rollController;
         batch = new SpriteBatch();
         font = new BitmapFont();
         shapes = new ShapeRenderer();
@@ -58,18 +57,13 @@ public class DiceController extends InputAdapter {
 
      public boolean touchDown(int screenX, int screenY, int pointer, int button){
         // if pressed on "Roll"-button, it rolls dice with visuals and mechanics. 
-        if(rollingView.isRollButtonClicked(screenX, screenY)){
+        if(rollController.isRollButtonClicked(screenX, screenY)){
             int result = model.rollDice();
 
-            rollingView.diceStartRolling(result);
+            rollController.diceStartRolling(result);
             return true;
         }
-
-        if(rollingView.isDiceResultClicked(screenX, screenY)){
-            rollingView.hideResult();
-            return true;
-        }
-
+        
         return false;
     }
 }

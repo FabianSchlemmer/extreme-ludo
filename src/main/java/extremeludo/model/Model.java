@@ -30,10 +30,10 @@ public class Model {
     }
 
     // TODO: for testing
-    // public void rollDie() {
-        // rolled = 4;
-        // for (ModelObserver observer : observers) observer.onDieRoll(PlayerId.P1, 4);
-    // }
+    public void rollDie() {
+        rolled = dice.getDiceRollNumber();
+        for (ModelObserver observer : observers) observer.onDieRoll(PlayerId.P1, 4);
+    }
 
     public int getRoll() { return rolled; }
 
@@ -41,6 +41,8 @@ public class Model {
 
     // rolls the dice
     public int rollDice(){
-        return dice.roll();
+        dice.roll();
+        rolled = dice.getDiceRollNumber();
+        return rolled;
     }
 }

@@ -17,7 +17,6 @@ public class View extends InputAdapter implements Disposable, ModelObserver {
     private final Model model;
 
     private final Palette palette;
-    private final RollingView rollingView;
     private ShapeRenderer shapes;
     private List<PieceView> pieces;
     private List<ViewObserver> observers;
@@ -29,10 +28,9 @@ public class View extends InputAdapter implements Disposable, ModelObserver {
     
 
 
-    public View(Model model, RollingView rollingView) {
+    public View(Model model) {
         this.model = model;
         palette = new PaletteBuilder().build();
-        this.rollingView = rollingView;
         shapes = new ShapeRenderer();
         pieces = new ArrayList<>();
         observers = new ArrayList<>();
@@ -89,7 +87,6 @@ public class View extends InputAdapter implements Disposable, ModelObserver {
         for (PieceView piece : pieces) { piece.display(shapes); }
 
         shapes.end();
-        rollingView.update();
     }
 
     @Override
