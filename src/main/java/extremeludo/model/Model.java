@@ -7,10 +7,12 @@ public class Model {
     private Board board;
     private List<ModelObserver> observers;
     private int rolled;
+    private Dice dice;
 
     public Model() {
         board = new Board(this);
         observers = new ArrayList<>();
+        dice = new Dice();
     }
 
     public void update() {}
@@ -28,12 +30,17 @@ public class Model {
     }
 
     // TODO: for testing
-    public void rollDie() {
-        rolled = 4;
-        for (ModelObserver observer : observers) observer.onDieRoll(PlayerId.P1, 4);
-    }
+    // public void rollDie() {
+        // rolled = 4;
+        // for (ModelObserver observer : observers) observer.onDieRoll(PlayerId.P1, 4);
+    // }
 
     public int getRoll() { return rolled; }
 
     protected void clearRoll() { rolled = 0; }
+
+    // rolls the dice
+    public int rollDice(){
+        return dice.roll();
+    }
 }
