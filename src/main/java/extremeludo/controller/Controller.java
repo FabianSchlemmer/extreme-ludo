@@ -55,4 +55,10 @@ public class Controller implements ModelObserver, ViewObserver {
             selectedPiece = null;
         }
     }
+
+    @Override
+    public void onRollButtonClick() {
+        if (rolled != 0) return;
+        model.rollDie();
+    }
 }

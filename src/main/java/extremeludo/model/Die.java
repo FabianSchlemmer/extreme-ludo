@@ -1,7 +1,7 @@
 package extremeludo.model;
 import com.badlogic.gdx.math.MathUtils;
 
-public class Dice {
+public class Die {
     private int sides = 6;
     private int diceNumberAfterRoll;
 
