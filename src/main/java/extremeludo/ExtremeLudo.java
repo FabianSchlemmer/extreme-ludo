@@ -25,7 +25,9 @@ public class ExtremeLudo extends ApplicationAdapter {
         // TODO: for testing
         model.createPiece(PlayerId.P1, model.getBoard().getTile(4, 0));
         model.createPiece(PlayerId.P1, model.getBoard().getTile(10, 4));
-        model.createPiece(PlayerId.P2, model.getBoard().getTile(4, 10));
+        model.createPiece(PlayerId.P1, model.getBoard().getTile(6, 7));
+        model.createPiece(PlayerId.P1, model.getBoard().getTile(2, 6));
+        model.createPiece(PlayerId.P2, model.getBoard().getTile(1, 4));
         
         // Testing piece to reach goal tile
         //model.createPiece(PlayerId.P1, model.getBoard().getTile(4, 5));
