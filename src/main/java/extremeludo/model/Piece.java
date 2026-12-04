@@ -41,8 +41,15 @@ public class Piece {
     }
 
     public boolean tryMoveTo(Tile tile) {
+        
+        if (parentTile == null) return false; // prevent despawned pieces from moving
+        
         Model model = parentTile.getBoard().getModel();
+        
+        if (model.isGameOver()) return false; // prevent movement after game is finished 
+        
         int rolled = model.getRoll();
+        
         if (rolled <= 0) return false;
 
         Tile destination = parentTile;
@@ -50,10 +57,31 @@ public class Piece {
             destination = getNextTile(destination);
             if (destination == null) return false;
             rolled--;
+
+            // Stop movement when goal has been reached 
+            if (destination.isGoal()) { break; } 
+        
+        
         }
 
         // TODO: handle kicking enemy pieces
         if (destination != tile || destination.getOccupant() != null) return false;
+
+        // Handles scoring when goal tile reached
+        if (destination.isGoal()) {
+
+            model.clearRoll();
+            despawn();
+            model.awardPoint(owner);
+            
+            // Temp testing
+            System.out.println(
+                owner + " points: " + model.getPoints(owner)
+            );
+            
+            return true;
+
+        }
 
         int prevX = x;
         int prevY = y;
@@ -65,6 +93,19 @@ public class Piece {
 
         return true;
     }
+
+    // helper method for despawning
+    private void despawn() {
+
+        deselect();
+        parentTile.clearOccupant();
+
+        for (PieceObserver observer : observers) {
+            observer.onDespawn();
+        }
+
+    }
+
 
     public void select() {
         if (selected) return;

@@ -1,7 +1,12 @@
 package extremeludo.controller;
 
 import com.badlogic.gdx.Gdx;
-import extremeludo.model.*;
+
+import extremeludo.model.Model;
+import extremeludo.model.ModelObserver;
+import extremeludo.model.Piece;
+import extremeludo.model.PlayerId;
+import extremeludo.model.Tile;
 import extremeludo.view.ViewObserver;
 
 
@@ -34,6 +39,9 @@ public class Controller implements ModelObserver, ViewObserver {
 
     @Override
     public void onPieceClick(Piece piece) {
+        
+        if (model.isGameOver()) return;
+
         if (rolled == 0 || piece.getOwner() != currentPlayer) return;
 
         if (selectedPiece != null) selectedPiece.deselect();
@@ -47,6 +55,9 @@ public class Controller implements ModelObserver, ViewObserver {
 
     @Override
     public void onTileClick(Tile tile) {
+        
+        if (model.isGameOver()) return;
+        
         if (rolled == 0 || selectedPiece == null) return;
 
         if (selectedPiece.tryMoveTo(tile)) {
@@ -58,6 +69,9 @@ public class Controller implements ModelObserver, ViewObserver {
 
     @Override
     public void onRollButtonClick() {
+        
+        if (model.isGameOver()) return;
+        
         if (rolled != 0) return;
         model.rollDie();
     }

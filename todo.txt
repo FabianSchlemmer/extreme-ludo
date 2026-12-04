@@ -1,0 +1,51 @@
+Just a todo txt file for me to be able to keep track of my assignments, 
+what I have done and what needs to be done without having to exit VS. - Daniél
+
+TODO for GOAL tile creation 
+- Add GOAL to the Type enum in Tile.java                        -- DONE 
+- Add isGoal() in Tile.java                                     -- DONE
+- Remove the center-tile exclusion in Board.java                -- DONE
+- Add the GOAL condition in inferTileType()                     -- DONE
+- Update shouldConnect() to exclude automatic goal connections  -- DONE
+- Add the GOAL color in View.java                               -- DONE
+- Run the application and verify the console output             -- DONE 
+
+TODO connection into GOAL tile                                  -- DONE
+- Create connectGoal() in Board.java                            -- DONE
+- Call connectGoal() in the Board constructor                   -- DONE
+- Verify that four lines connect to the center tile             -- DONE
+- Verify that the goal has four previous tiles and zero         -- DONE
+  next tiles 
+
+
+NOTE for self: 
+    Goal tile coordinats (5,5) 
+    Red line into GOAL (4,5)
+    Blue line into GOAL (5,4)
+    Green line into GOAL (6,5)
+    Yellow line into GOAL (5,6)
+    All have destination GOAL (5,5) 
+
+TODO Points system              
+- Add the points array                                          -- DONE
+- Add the winner variable                                       -- DONE        
+- Add the winningPoints constant                                -- DONE
+- Implement getPoints()                                         -- DONE
+- Implement awardPoints()                                       -- DONE
+- Implement isGameOver()                                        -- DONE
+- Implement getWinner()                                         -- DONE                                              -- DONE
+
+TODO Movement onto Goal tile 
+
+NOTE for self: 
+    all below is modification in Piece.java, check with group members 
+    before implementation or adjustments.  
+
+- Detect when a piece reaches the goal tile 
+- Discard any remaining dice movements 
+- Award a point to the owner of the piece 
+- Remove the piece from the board 
+- Prevent movement after the game is over 
+
+
+

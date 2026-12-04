@@ -1,5 +1,8 @@
 package extremeludo.view;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
 import com.badlogic.gdx.InputAdapter;
@@ -8,10 +11,13 @@ import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import com.badlogic.gdx.utils.Disposable;
 import com.badlogic.gdx.utils.ScreenUtils;
-import extremeludo.model.*;
 
-import java.util.ArrayList;
-import java.util.List;
+import extremeludo.model.Board;
+import extremeludo.model.Model;
+import extremeludo.model.ModelObserver;
+import extremeludo.model.Piece;
+import extremeludo.model.PlayerId;
+import extremeludo.model.Tile;
 
 
 public class View extends InputAdapter implements Disposable, ModelObserver {
@@ -85,6 +91,8 @@ public class View extends InputAdapter implements Disposable, ModelObserver {
             shapes.circle(screenX, screenY, radius);
         }
 
+        pieces.removeIf(PieceView::isDespawned);
+
         for (PieceView piece : pieces) { piece.display(shapes); }
 
         die.display(shapes);
@@ -121,6 +129,8 @@ public class View extends InputAdapter implements Disposable, ModelObserver {
 
         // Convert from Gdx Screen space to 2D world space
         screenY = Gdx.graphics.getHeight() - screenY;
+
+        pieces.removeIf(PieceView::isDespawned);
 
         for (PieceView piece : pieces) {
             if (piece.isOverlapping(screenX, screenY)) {
@@ -173,6 +183,9 @@ public class View extends InputAdapter implements Disposable, ModelObserver {
             }
             case P4_EXCLUSIVE -> {
                 return Color.YELLOW;
+            }
+            case GOAL -> {
+                return Color.GOLD;
             }
             default -> {
                 return Color.WHITE;
