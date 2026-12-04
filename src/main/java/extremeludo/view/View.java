@@ -4,6 +4,7 @@ import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
 import com.badlogic.gdx.InputAdapter;
 import com.badlogic.gdx.graphics.Color;
+import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import com.badlogic.gdx.utils.Disposable;
 import com.badlogic.gdx.utils.ScreenUtils;
@@ -15,8 +16,11 @@ import java.util.List;
 
 public class View extends InputAdapter implements Disposable, ModelObserver {
     private final Model model;
+
     private final Palette palette;
     private ShapeRenderer shapes;
+    private SpriteBatch sprites;
+    private DieView die;
     private List<PieceView> pieces;
     private List<ViewObserver> observers;
     private final float radius;
@@ -27,6 +31,8 @@ public class View extends InputAdapter implements Disposable, ModelObserver {
         this.model = model;
         palette = new PaletteBuilder().build();
         shapes = new ShapeRenderer();
+        sprites = new SpriteBatch();
+        die = new DieView();
         pieces = new ArrayList<>();
         observers = new ArrayList<>();
         radius = getSpacing()/3;
@@ -81,12 +87,20 @@ public class View extends InputAdapter implements Disposable, ModelObserver {
 
         for (PieceView piece : pieces) { piece.display(shapes); }
 
+        die.display(shapes);
+
         shapes.end();
+
+        sprites.begin();
+        die.display(sprites);
+        sprites.end();
     }
 
     @Override
     public void dispose() {
         shapes.dispose();
+        die.dispose();
+        sprites.dispose();
     }
 
     public void registerViewObserver(ViewObserver observer) { observers.add(observer); }
@@ -97,7 +111,9 @@ public class View extends InputAdapter implements Disposable, ModelObserver {
     }
 
     @Override
-    public void onDieRoll(PlayerId player, int result) {}
+    public void onDieRoll(PlayerId player, int result) {
+        die.diceStartRolling(result);
+    }
 
     @Override
     public boolean touchDown(int screenX, int screenY, int pointer, int button) {
@@ -116,6 +132,10 @@ public class View extends InputAdapter implements Disposable, ModelObserver {
         if (tile != null && isTileOverlapping(tile, screenX, screenY)) {
             for (ViewObserver observer : observers) observer.onTileClick(tile);
             return true;
+        }
+
+        if (die.isOverlappingRollButton(screenX, screenY)) {
+            for (ViewObserver observer : observers) observer.onRollButtonClick();
         }
         return false;
     }

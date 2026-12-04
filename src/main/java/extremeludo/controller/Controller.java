@@ -4,7 +4,10 @@ import com.badlogic.gdx.Gdx;
 import extremeludo.model.*;
 import extremeludo.view.ViewObserver;
 
+
 public class Controller implements ModelObserver, ViewObserver {
+
+
     private final Model model;
     private Piece selectedPiece;
     private PlayerId currentPlayer;
@@ -51,5 +54,11 @@ public class Controller implements ModelObserver, ViewObserver {
             selectedPiece.deselect();
             selectedPiece = null;
         }
+    }
+
+    @Override
+    public void onRollButtonClick() {
+        if (rolled != 0) return;
+        model.rollDie();
     }
 }
