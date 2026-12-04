@@ -10,10 +10,12 @@ public class Model {
     private final int[] points = new int[4];
     private PlayerId winner = null; 
     private static final int winningPoints = 4; 
+    private Die die;
 
     public Model() {
         board = new Board(this);
         observers = new ArrayList<>();
+        die = new Die();
     }
 
     public void update() {}
@@ -30,10 +32,9 @@ public class Model {
         for (ModelObserver observer : observers) observer.onPieceSpawn(piece);
     }
 
-    // TODO: for testing
     public void rollDie() {
-        rolled = 4;
-        for (ModelObserver observer : observers) observer.onDieRoll(PlayerId.P1, 4);
+        rolled = die.roll();
+        for (ModelObserver observer : observers) observer.onDieRoll(PlayerId.P1, rolled);
     }
 
     public int getRoll() { return rolled; }

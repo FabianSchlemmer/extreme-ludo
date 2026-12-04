@@ -4,9 +4,9 @@ import com.badlogic.gdx.ApplicationAdapter;
 import com.badlogic.gdx.Gdx;
 
 import extremeludo.controller.Controller;
-import extremeludo.model.Model;
 import extremeludo.model.PlayerId;
 import extremeludo.model.Tile;
+import extremeludo.model.Model;
 import extremeludo.view.View;
 
 public class ExtremeLudo extends ApplicationAdapter {
@@ -17,8 +17,8 @@ public class ExtremeLudo extends ApplicationAdapter {
     @Override
     public void create() {
         model = new Model();
-        view = new View(model);
         controller = new Controller(model);
+        view = new View(model);
         Gdx.input.setInputProcessor(view);
         view.registerViewObserver(controller);
 
@@ -57,7 +57,6 @@ public class ExtremeLudo extends ApplicationAdapter {
     public void render() {
         model.update();
         view.update();
-        controller.update();
     }
 
     @Override
