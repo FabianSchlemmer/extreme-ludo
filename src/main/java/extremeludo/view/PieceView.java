@@ -3,6 +3,7 @@ package extremeludo.view;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import com.badlogic.gdx.math.Intersector;
+
 import extremeludo.model.Piece;
 import extremeludo.model.PieceObserver;
 
@@ -19,6 +20,7 @@ public class PieceView implements PieceObserver {
     private Color outlineColor;
     private float x;
     private float y;
+    private boolean despawned = false;
 
     public PieceView(Piece piece, Color color) {
         this.piece = piece;
@@ -43,7 +45,9 @@ public class PieceView implements PieceObserver {
     public void onDeselect() { outlineColor = Color.BLACK; }
 
     @Override
-    public void onDespawn() {}
+    public void onDespawn() { despawned = true; }
+
+    public boolean isDespawned() { return despawned; }
 
     public void display(ShapeRenderer shapes) {
         shapes.setColor(outlineColor);

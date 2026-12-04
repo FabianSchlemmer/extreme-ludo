@@ -91,6 +91,8 @@ public class View extends InputAdapter implements Disposable, ModelObserver {
             shapes.circle(screenX, screenY, radius);
         }
 
+        pieces.removeIf(PieceView::isDespawned);
+
         for (PieceView piece : pieces) { piece.display(shapes); }
 
         die.display(shapes);
@@ -127,6 +129,8 @@ public class View extends InputAdapter implements Disposable, ModelObserver {
 
         // Convert from Gdx Screen space to 2D world space
         screenY = Gdx.graphics.getHeight() - screenY;
+
+        pieces.removeIf(PieceView::isDespawned);
 
         for (PieceView piece : pieces) {
             if (piece.isOverlapping(screenX, screenY)) {

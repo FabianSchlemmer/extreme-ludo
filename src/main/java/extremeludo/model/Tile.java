@@ -81,6 +81,7 @@ public class Tile {
 
     public boolean isGoal() {
         return type == Type.GOAL;
+    }
 
     public boolean isExclusiveFor(PlayerId player) {
         return switch (player) {
@@ -89,7 +90,6 @@ public class Tile {
             case P3 -> type == Type.P3_EXCLUSIVE;
             case P4 -> type == Type.P4_EXCLUSIVE;
         };
-
     }
 
     protected Board getBoard() { return parentBoard; }

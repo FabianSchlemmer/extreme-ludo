@@ -33,6 +33,9 @@ public class Model {
     }
 
     public void rollDie() {
+        
+        if (isGameOver()) return;
+        
         rolled = die.roll();
         for (ModelObserver observer : observers) observer.onDieRoll(PlayerId.P1, rolled);
     }
