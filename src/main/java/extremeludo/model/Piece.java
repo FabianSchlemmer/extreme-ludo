@@ -64,8 +64,15 @@ public class Piece {
         
         }
 
-        // TODO: handle kicking enemy pieces
-        if (destination != tile || destination.getOccupant() != null) return false;
+        if (destination != tile) return false;
+
+        Piece occupant = destination.getOccupant();
+
+        if (occupant != null && occupant.getOwner() == owner) return false;
+
+        if (occupant != null) {
+            occupant.despawn();
+        }
 
         // Handles scoring when goal tile reached
         if (destination.isGoal()) {
