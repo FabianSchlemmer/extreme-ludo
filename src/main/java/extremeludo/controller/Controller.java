@@ -11,8 +11,6 @@ import extremeludo.view.ViewObserver;
 
 
 public class Controller implements ModelObserver, ViewObserver {
-
-
     private final Model model;
     private Piece selectedPiece;
     private PlayerId currentPlayer;
@@ -21,11 +19,6 @@ public class Controller implements ModelObserver, ViewObserver {
     public Controller(Model model) {
         this.model = model;
         model.registerObserver(this);
-    }
-
-    public void update() {
-        float x = Gdx.input.getX();
-        float y = Gdx.graphics.getHeight() - Gdx.input.getY();
     }
 
     @Override
