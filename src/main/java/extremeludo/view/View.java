@@ -7,11 +7,13 @@ import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
 import com.badlogic.gdx.InputAdapter;
 import com.badlogic.gdx.graphics.Color;
+import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
+import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.utils.Disposable;
 import com.badlogic.gdx.utils.ScreenUtils;
-
+import com.badlogic.gdx.utils.viewport.FitViewport;
 import extremeludo.model.Board;
 import extremeludo.model.Model;
 import extremeludo.model.ModelObserver;
@@ -21,26 +23,37 @@ import extremeludo.model.Tile;
 
 
 public class View extends InputAdapter implements Disposable, ModelObserver {
+    public static final int VIEW_BORDER = 800;
+
     private final Model model;
 
-    private final Palette palette;
+    private OrthographicCamera camera;
+    private FitViewport viewport;
     private ShapeRenderer shapes;
     private SpriteBatch sprites;
+
+    private final Palette palette;
     private DieView die;
     private List<PieceView> pieces;
     private List<ViewObserver> observers;
-    private final float radius;
+
+    private float radius;
     private final float borderThickness;
     private final float connectionThickness;
 
     public View(Model model) {
         this.model = model;
-        palette = new PaletteBuilder().build();
+
+        camera = new OrthographicCamera();
+        viewport = new FitViewport(VIEW_BORDER, VIEW_BORDER, camera);
         shapes = new ShapeRenderer();
         sprites = new SpriteBatch();
+
+        palette = new PaletteBuilder().build();
         die = new DieView();
         pieces = new ArrayList<>();
         observers = new ArrayList<>();
+
         radius = getSpacing()/3;
         borderThickness = 4;
         connectionThickness = 7;
@@ -54,7 +67,7 @@ public class View extends InputAdapter implements Disposable, ModelObserver {
 
     // Convert from Board space to Screen space
     public static float getScreenY(int y) {
-        return Gdx.graphics.getHeight() - (y + 1) * getSpacing();
+        return VIEW_BORDER - (y + 1) * getSpacing();
     }
 
     // Convert from Screen space to Board space
@@ -62,13 +75,21 @@ public class View extends InputAdapter implements Disposable, ModelObserver {
 
     // Convert from Screen space to Board space
     public static int getBoardY(float screenY) {
-        return Math.round((Gdx.graphics.getHeight() - screenY) / getSpacing()) - 1;
+        return Math.round((VIEW_BORDER - screenY) / getSpacing()) - 1;
+    }
+
+    public void resize(int width, int height) {
+        viewport.update(width, height, true);
     }
 
     public void update() {
         ScreenUtils.clear(0.867f, 0.733f, 0.533f, 1);
+        viewport.apply();
+
+        radius = getSpacing()/3;
         Board board = model.getBoard();
 
+        shapes.setProjectionMatrix(camera.combined);
         shapes.begin(ShapeRenderer.ShapeType.Filled);
 
         // TODO: refactor into a Tile view
@@ -128,7 +149,10 @@ public class View extends InputAdapter implements Disposable, ModelObserver {
         if (button != Input.Buttons.LEFT) return false;
 
         // Convert from Gdx Screen space to 2D world space
-        screenY = Gdx.graphics.getHeight() - screenY;
+        Vector2 tmp = new Vector2();
+        viewport.unproject(tmp.set(screenX, screenY));
+        screenX = (int)tmp.x;
+        screenY = (int)tmp.y;
 
         pieces.removeIf(PieceView::isDespawned);
 
@@ -193,5 +217,5 @@ public class View extends InputAdapter implements Disposable, ModelObserver {
         }
     }
 
-    private static float getSpacing() { return Gdx.graphics.getHeight()/(float)(Board.HEIGHT + 1); }
+    private static float getSpacing() { return VIEW_BORDER/(float)(Board.HEIGHT + 1); }
 }

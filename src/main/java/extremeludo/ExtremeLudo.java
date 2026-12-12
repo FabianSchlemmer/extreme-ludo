@@ -58,6 +58,11 @@ public class ExtremeLudo extends ApplicationAdapter {
     }
 
     @Override
+    public void resize(int width, int height) {
+        view.resize(width, height);
+    }
+
+    @Override
     public void render() {
         model.update();
         view.update();
