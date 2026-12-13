@@ -1,10 +1,6 @@
 package extremeludo.controller;
 
-import extremeludo.model.Model;
-import extremeludo.model.ModelObserver;
-import extremeludo.model.Piece;
-import extremeludo.model.PlayerId;
-import extremeludo.model.Tile;
+import extremeludo.model.*;
 import extremeludo.view.ViewObserver;
 
 
@@ -12,7 +8,6 @@ public class Controller implements ModelObserver, ViewObserver {
     private final Model model;
     private Piece selectedPiece;
     private PlayerId currentPlayer;
-    private int rolled;
 
     public Controller(Model model) {
         this.model = model;
@@ -25,18 +20,22 @@ public class Controller implements ModelObserver, ViewObserver {
     @Override
     public void onDieRoll(PlayerId player, int result) {
         currentPlayer = player;
-        rolled = result;
     }
 
     @Override
+    public void onTurnStart() {}
+
+    @Override
     public void onPieceClick(Piece piece) {
-        
         if (model.isGameOver()) return;
 
-        if (rolled == 0 || piece.getOwner() != currentPlayer) return;
+        // only current player can select pieces, and only if the die has been rolled and the movement not consumed yet
+        if (model.getState() != State.ROLLED || piece.getOwner() != currentPlayer) return;
 
+        // deselect currently selected piece if another one is selected
         if (selectedPiece != null) selectedPiece.deselect();
 
+        // deselect current piece if it is selected twice
         if (selectedPiece == piece) selectedPiece = null;
         else {
             piece.select();
@@ -46,13 +45,12 @@ public class Controller implements ModelObserver, ViewObserver {
 
     @Override
     public void onTileClick(Tile tile) {
-        
         if (model.isGameOver()) return;
-        
-        if (rolled == 0 || selectedPiece == null) return;
+
+        // cant click on tiles unless it's time to move a piece
+        if (model.getState() != State.ROLLED || selectedPiece == null) return;
 
         if (selectedPiece.tryMoveTo(tile)) {
-            rolled = 0;
             selectedPiece.deselect();
             selectedPiece = null;
         }
@@ -60,10 +58,10 @@ public class Controller implements ModelObserver, ViewObserver {
 
     @Override
     public void onButtonClick() {
-        
         if (model.isGameOver()) return;
-        
-        if (rolled != 0) return;
-        model.rollDie();
+
+        State state = model.getState();
+        if (state == State.TURN_START) model.rollDie();
+        else if (state == State.MOVED) model.endTurn();
     }
 }

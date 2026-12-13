@@ -14,12 +14,7 @@ import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.utils.Disposable;
 import com.badlogic.gdx.utils.ScreenUtils;
 import com.badlogic.gdx.utils.viewport.FitViewport;
-import extremeludo.model.Board;
-import extremeludo.model.Model;
-import extremeludo.model.ModelObserver;
-import extremeludo.model.Piece;
-import extremeludo.model.PlayerId;
-import extremeludo.model.Tile;
+import extremeludo.model.*;
 
 
 public class View extends InputAdapter implements Disposable, ModelObserver {
@@ -46,11 +41,13 @@ public class View extends InputAdapter implements Disposable, ModelObserver {
     private final float BUTTONX = 80;
     private final float BUTTONY = 80;
     private final float BUTTONRADIUS = 60;
-    private final String BUTTONTEXT = "Roll";
+    private final String ROLL_TEXT = "Roll";
+    private final String END_TURN_TEXT = "End Turn";
     private ContextDependantButton contextButton;
 
     public View(Model model) {
         this.model = model;
+        model.registerObserver(this);
 
         camera = new OrthographicCamera();
         viewport = new FitViewport(VIEW_BORDER, VIEW_BORDER, camera);
@@ -58,17 +55,17 @@ public class View extends InputAdapter implements Disposable, ModelObserver {
         sprites = new SpriteBatch();
         font = new BitmapFont();
 
+        contextButton = new ContextDependantButton(BUTTONX, BUTTONY, BUTTONRADIUS, ROLL_TEXT);
+
         palette = new PaletteBuilder().build();
         die = new DieView();
         pieces = new ArrayList<>();
         observers = new ArrayList<>();
 
+        // TODO: refactor into a board or tile view
         radius = getSpacing()/3;
         borderThickness = 4;
         connectionThickness = 7;
-        model.registerObserver(this);
-
-        contextButton = new ContextDependantButton(BUTTONX, BUTTONY, BUTTONRADIUS, BUTTONTEXT);
     }
 
     // Convert from Board space to Screen space
@@ -161,6 +158,12 @@ public class View extends InputAdapter implements Disposable, ModelObserver {
     @Override
     public void onDieRoll(PlayerId player, int result) {
         die.diceStartRolling(result);
+        contextButton.setLabel(END_TURN_TEXT);
+    }
+
+    @Override
+    public void onTurnStart() {
+        contextButton.setLabel(ROLL_TEXT);
     }
 
     @Override
@@ -241,5 +244,5 @@ public class View extends InputAdapter implements Disposable, ModelObserver {
         }
     }
 
-    private static float getSpacing() { return VIEW_BORDER/(float)(Board.HEIGHT + 1); }
+    private static float getSpacing() { return VIEW_BORDER / (float)(Board.HEIGHT + 1); }
 }
