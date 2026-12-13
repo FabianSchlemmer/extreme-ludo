@@ -27,7 +27,7 @@ public class Model {
     public void endTurn() {
         currentPlayer = currentPlayer.next();
         state = State.TURN_START;
-        for (ModelObserver observer : observers) observer.onTurnStart();
+        for (ModelObserver observer : observers) observer.onTurnStart(currentPlayer);
     }
 
     public void update() {}

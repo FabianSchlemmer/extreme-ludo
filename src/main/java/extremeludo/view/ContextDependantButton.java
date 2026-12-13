@@ -10,7 +10,9 @@ public class ContextDependantButton {
     private float x;
     private float y;
     private float radius;
+    private Color color;
     private String label;
+    private boolean enabled;
     private GlyphLayout layout;
     private final float OUTLINEMARGIN = 2;
 
@@ -19,14 +21,23 @@ public class ContextDependantButton {
         y = screenY;
         this.radius = radius;
         this.label = label;
+        enabled = true;
         layout = new GlyphLayout();
     }
+
+    public void disable() { enabled = false; }
+
+    public void enable() { enabled = true; }
+
+    public void setColor(Color color) { this.color = color; }
 
     public void setLabel(String label) {
         this.label = label;
     }
 
     public boolean isOverlapping(int screenX, int screenY) {
+        if (!enabled) return false;
+
         //The buttons middle point
         float dx = screenX - x;
         float dy = screenY - y;
@@ -39,7 +50,7 @@ public class ContextDependantButton {
         shapes.setColor(Color.BLACK);
         shapes.circle(x, y, radius + OUTLINEMARGIN);
 
-        shapes.setColor(Color.LIME);
+        shapes.setColor(enabled ? color : Color.GRAY);
         shapes.circle(x, y, radius);
     }
 

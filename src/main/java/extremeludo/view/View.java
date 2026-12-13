@@ -43,7 +43,8 @@ public class View extends InputAdapter implements Disposable, ModelObserver {
     private final float BUTTONRADIUS = 60;
     private final String ROLL_TEXT = "Roll";
     private final String END_TURN_TEXT = "End Turn";
-    private ContextDependantButton contextButton;
+
+    protected ContextDependantButton contextButton;
 
     public View(Model model) {
         this.model = model;
@@ -58,6 +59,8 @@ public class View extends InputAdapter implements Disposable, ModelObserver {
         contextButton = new ContextDependantButton(BUTTONX, BUTTONY, BUTTONRADIUS, ROLL_TEXT);
 
         palette = new PaletteBuilder().build();
+        contextButton.setColor(palette.getPlayerColor(PlayerId.P1));
+
         die = new DieView();
         pieces = new ArrayList<>();
         observers = new ArrayList<>();
@@ -152,17 +155,19 @@ public class View extends InputAdapter implements Disposable, ModelObserver {
 
     @Override
     public void onPieceSpawn(Piece piece) {
-        pieces.add(new PieceView(piece, palette.getPlayerColor(piece.getOwner())));
+        pieces.add(new PieceView(this, piece, palette.getPlayerColor(piece.getOwner())));
     }
 
     @Override
     public void onDieRoll(PlayerId player, int result) {
         die.diceStartRolling(result);
+        contextButton.disable();
         contextButton.setLabel(END_TURN_TEXT);
     }
 
     @Override
-    public void onTurnStart() {
+    public void onTurnStart(PlayerId player) {
+        contextButton.setColor(palette.getPlayerColor(player));
         contextButton.setLabel(ROLL_TEXT);
     }
 
