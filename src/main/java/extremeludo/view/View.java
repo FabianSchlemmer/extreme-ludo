@@ -3,11 +3,11 @@ package extremeludo.view;
 import java.util.ArrayList;
 import java.util.List;
 
-import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
 import com.badlogic.gdx.InputAdapter;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.OrthographicCamera;
+import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import com.badlogic.gdx.math.Vector2;
@@ -31,6 +31,7 @@ public class View extends InputAdapter implements Disposable, ModelObserver {
     private FitViewport viewport;
     private ShapeRenderer shapes;
     private SpriteBatch sprites;
+    private final BitmapFont font;
 
     private final Palette palette;
     private DieView die;
@@ -41,6 +42,13 @@ public class View extends InputAdapter implements Disposable, ModelObserver {
     private final float borderThickness;
     private final float connectionThickness;
 
+    // Context Button
+    private final float BUTTONX = 80;
+    private final float BUTTONY = 80;
+    private final float BUTTONRADIUS = 60;
+    private final String BUTTONTEXT = "Roll";
+    private ContextDependantButton contextButton;
+
     public View(Model model) {
         this.model = model;
 
@@ -48,6 +56,7 @@ public class View extends InputAdapter implements Disposable, ModelObserver {
         viewport = new FitViewport(VIEW_BORDER, VIEW_BORDER, camera);
         shapes = new ShapeRenderer();
         sprites = new SpriteBatch();
+        font = new BitmapFont();
 
         palette = new PaletteBuilder().build();
         die = new DieView();
@@ -58,6 +67,8 @@ public class View extends InputAdapter implements Disposable, ModelObserver {
         borderThickness = 4;
         connectionThickness = 7;
         model.registerObserver(this);
+
+        contextButton = new ContextDependantButton(BUTTONX, BUTTONY, BUTTONRADIUS, BUTTONTEXT);
     }
 
     // Convert from Board space to Screen space
@@ -116,20 +127,28 @@ public class View extends InputAdapter implements Disposable, ModelObserver {
 
         for (PieceView piece : pieces) { piece.display(shapes); }
 
+        contextButton.draw(shapes);
+
         die.display(shapes);
 
         shapes.end();
 
+        font.setColor(Color.BLACK);
+        font.getData().setScale(2f);
+        sprites.setProjectionMatrix(camera.combined);
         sprites.begin();
-        die.display(sprites);
+
+        contextButton.drawButtonText(sprites, font);
+        die.drawResultText(sprites, font);
+
         sprites.end();
     }
 
     @Override
     public void dispose() {
         shapes.dispose();
-        die.dispose();
         sprites.dispose();
+        font.dispose();
     }
 
     public void registerViewObserver(ViewObserver observer) { observers.add(observer); }
@@ -158,7 +177,7 @@ public class View extends InputAdapter implements Disposable, ModelObserver {
 
         for (PieceView piece : pieces) {
             if (piece.isOverlapping(screenX, screenY)) {
-                for (ViewObserver listener : observers) listener.onPieceClick(piece.getModel());
+                for (ViewObserver observer : observers) observer.onPieceClick(piece.getModel());
                 return true;
             }
         }
@@ -168,8 +187,8 @@ public class View extends InputAdapter implements Disposable, ModelObserver {
             return true;
         }
 
-        if (die.isOverlappingRollButton(screenX, screenY)) {
-            for (ViewObserver observer : observers) observer.onRollButtonClick();
+        if (isButtonOverlapping(screenX, screenY)) {
+            for (ViewObserver observer : observers) observer.onButtonClick();
         }
         return false;
     }
@@ -180,6 +199,11 @@ public class View extends InputAdapter implements Disposable, ModelObserver {
         float y = getScreenY(tile.getY());
         return (x - screenX) * (x - screenX) + (y - screenY) * (y - screenY) <= radius * radius;
     }
+
+    private boolean isButtonOverlapping(int screenX, int screenY) {
+        return contextButton.isOverlapping(screenX, screenY);
+    }
+
 
     // TODO: refactor into palette
     private Color inferTileColor(Tile tile) {

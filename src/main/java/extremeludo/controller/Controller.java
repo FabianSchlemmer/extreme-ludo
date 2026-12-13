@@ -1,7 +1,5 @@
 package extremeludo.controller;
 
-import com.badlogic.gdx.Gdx;
-
 import extremeludo.model.Model;
 import extremeludo.model.ModelObserver;
 import extremeludo.model.Piece;
@@ -61,7 +59,7 @@ public class Controller implements ModelObserver, ViewObserver {
     }
 
     @Override
-    public void onRollButtonClick() {
+    public void onButtonClick() {
         
         if (model.isGameOver()) return;
         
