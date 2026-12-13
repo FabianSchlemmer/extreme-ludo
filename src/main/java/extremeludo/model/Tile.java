@@ -10,12 +10,16 @@ public class Tile {
         NORMAL,
         P1_START,
         P1_EXCLUSIVE,
+        P1_HOME,
         P2_START,
         P2_EXCLUSIVE,
+        P2_HOME,
         P3_START,
         P3_EXCLUSIVE,
+        P3_HOME,
         P4_START,
         P4_EXCLUSIVE,
+        P4_HOME,
         GOAL
     }
 
@@ -89,6 +93,34 @@ public class Tile {
             case P2 -> type == Type.P2_EXCLUSIVE;
             case P3 -> type == Type.P3_EXCLUSIVE;
             case P4 -> type == Type.P4_EXCLUSIVE;
+        };
+    }
+
+    public boolean isStart(){
+        return type == Type.P1_START || type == Type.P2_START ||
+               type == Type.P3_START || type == Type.P4_START;
+    };
+
+    public boolean isStartFor(PlayerId player) {
+        return switch (player) {
+            case P1 -> type == Type.P1_START;
+            case P2 -> type == Type.P2_START;
+            case P3 -> type == Type.P3_START;
+            case P4 -> type == Type.P4_START;
+        };
+    }
+
+    public boolean isHome(){
+         return type == Type.P1_HOME || type == Type.P2_HOME ||
+               type == Type.P3_HOME || type == Type.P4_HOME;
+        };
+
+    public boolean isHomeFor(PlayerId player) {
+         return switch (player) {
+            case P1 -> type == Type.P1_HOME;
+            case P2 -> type == Type.P2_HOME;
+            case P3 -> type == Type.P3_HOME;
+            case P4 -> type == Type.P4_HOME;
         };
     }
 
