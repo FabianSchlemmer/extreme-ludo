@@ -11,10 +11,9 @@ public class CreatePieces {
                 );
                 model.createPiece(player, homeTile);
             }
-
         }
-
     }
+    
     public static void createHomePieces(Model model){
         Board board = model.getBoard();
         //top left
@@ -26,7 +25,6 @@ public class CreatePieces {
         //bottom right
        createPlayerPieces(model, PlayerId.P4, board.getP4HomeX(), board.getP4HomeY());
     }
-
 }
     
     

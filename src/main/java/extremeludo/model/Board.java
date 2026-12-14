@@ -171,7 +171,6 @@ public class Board {
         Tile p3Start = getTile(10, 6);
         Tile p4Start = getTile(4, 10);
 
-
         Tile[] p1Home = {
             getTile(p1HomeX, p1HomeY),
             getTile(p1HomeX+1, p1HomeY),
@@ -203,7 +202,7 @@ public class Board {
         connectHomeToStart(p4Home, p4Start);
     }
 
-    private void createHomeArea(Tile.Type type, int startX, int startY){
+    private void createHomeArea(Tile.Type type, int startX, int startY) {
         for(int y = 0; y < 2; y++){
             for(int x = 0; x < 2; x++){
                 board[startX + x][startY +y] = 
@@ -211,8 +210,8 @@ public class Board {
             }
         }
     }
-     private void createHomeTiles(){
 
+     private void createHomeTiles() {
         createHomeArea(Tile.Type.P1_HOME, p1HomeX, p1HomeY);
 
         createHomeArea(Tile.Type.P2_HOME, p2HomeX, p2HomeY);
@@ -233,7 +232,5 @@ public class Board {
 
     public int getP4HomeX() {return p4HomeX;}
     public int getP4HomeY() {return p4HomeY;}
-
-
 
 }

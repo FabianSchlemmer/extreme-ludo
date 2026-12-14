@@ -38,7 +38,7 @@ public class View extends InputAdapter implements Disposable, ModelObserver {
     private final float connectionThickness;
 
     // Context Button
-    private final float BUTTONX = 80;
+    private final float BUTTONX = 240;
     private final float BUTTONY = 80;
     private final float BUTTONRADIUS = 60;
     private final String ROLL_TEXT = "Roll";
@@ -108,7 +108,7 @@ public class View extends InputAdapter implements Disposable, ModelObserver {
         for (Tile tile : board.getTiles()) {
             for (Tile next : tile.getNext()) {
 
-                if(tile.isHome()|| next.isHome()) continue;
+                if(tile.isHome() || next.isHome()) continue;
 
                 shapes.setColor(Color.BLACK);
                 shapes.rectLine(getScreenX(tile.getX()), getScreenY(tile.getY()),

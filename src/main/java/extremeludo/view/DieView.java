@@ -17,7 +17,7 @@ public class DieView {
     private static float totalAnimationTime; //How long the animation have gone on for
 
     //Dice position
-    private final float DIE_X = 200;
+    private final float DIE_X = 560;
     private final float DIE_Y = 80;
 
     //Dice size
