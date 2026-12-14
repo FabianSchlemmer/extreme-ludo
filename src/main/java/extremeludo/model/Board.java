@@ -89,7 +89,6 @@ public class Board {
     protected Model getModel() { return parentModel; }
 
     private Tile.Type inferTileType(int x, int y) {
-        
         if (x == 5 && y == 5) {
             return Tile.Type.GOAL;
         }
@@ -144,7 +143,6 @@ public class Board {
     }
 
     private void connectGoal() {
-
         Tile goal = getTile(5, 5);
         
         Tile[] goalEnds = {
