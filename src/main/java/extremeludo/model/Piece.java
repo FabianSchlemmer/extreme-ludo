@@ -40,6 +40,7 @@ public class Piece {
         return normalNext;
     }
 
+
     public boolean tryMoveTo(Tile tile) {
         
         if (parentTile == null) return false; // prevent despawned pieces from moving
@@ -52,15 +53,22 @@ public class Piece {
         
         if (rolled <= 0) return false;
 
+        if(getTile() != null && 
+            getTile().isHomeFor(owner) && rolled != 1 && rolled != 6) {
+                System.out.println("You cant move from home");
+
+                return false;
+            }
+
         Tile destination = parentTile;
         while (rolled > 0) {
+
             destination = getNextTile(destination);
             if (destination == null) return false;
             rolled--;
 
             // Stop movement when goal has been reached 
             if (destination.isGoal()) { break; } 
-        
         
         }
 

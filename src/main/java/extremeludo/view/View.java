@@ -96,6 +96,9 @@ public class View extends InputAdapter implements Disposable, ModelObserver {
         // Draw the connections between Tiles
         for (Tile tile : board.getTiles()) {
             for (Tile next : tile.getNext()) {
+
+                if(tile.isHome()|| next.isHome()) continue;
+
                 shapes.setColor(Color.BLACK);
                 shapes.rectLine(getScreenX(tile.getX()), getScreenY(tile.getY()),
                                 getScreenX(next.getX()), getScreenY(next.getY()), connectionThickness);
@@ -190,10 +193,16 @@ public class View extends InputAdapter implements Disposable, ModelObserver {
             case P1_EXCLUSIVE -> {
                 return Color.RED;
             }
+            case P1_HOME -> {
+                return Color.RED;
+            }
             case P2_START -> {
                 return new Color(0.4f, 0.4f, 1f, 1f);
             }
             case P2_EXCLUSIVE -> {
+                return Color.BLUE;
+            }
+            case P2_HOME -> {
                 return Color.BLUE;
             }
             case P3_START -> {
@@ -202,14 +211,20 @@ public class View extends InputAdapter implements Disposable, ModelObserver {
             case P3_EXCLUSIVE -> {
                 return Color.GREEN;
             }
+            case P3_HOME -> {
+                return Color.GREEN;
+            }
             case P4_START -> {
                 return new Color(1f, 1f, 0.4f, 1f);
             }
             case P4_EXCLUSIVE -> {
                 return Color.YELLOW;
             }
+            case P4_HOME -> {
+                return Color.YELLOW;
+            }
             case GOAL -> {
-                return Color.GOLD;
+                return Color.BLACK;
             }
             default -> {
                 return Color.WHITE;

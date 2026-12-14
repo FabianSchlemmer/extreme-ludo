@@ -11,25 +11,25 @@ public class DieView implements Disposable {
     private final BitmapFont font;
 
     //Roll button size
-    private final float buttonX = 80;
-    private final float buttonY = 80;
-    private final float buttonRadius = 60;
+    private static final float buttonX = 240;
+    private static final float buttonY = 80;
+    private static final float buttonRadius = 60;
 
-    private boolean rollingDice = false;
+    private static boolean rollingDice = false;
     //private boolean showDiceResult = true;
-    private int currentDiceNumber = 1; //Dice number that changes during the animation
-    private int finalDiceNumber; // The number the user rolls
-    private float animationTimeDice; //Interval between dice number changes.
-    private float animationDiceSpeed = 0.2f; //how often the dice should change number during the animation
-    private float animationDuration = 2f; // How long the aninmations goes on
-    private float totalAnimationTime; //How long the animation have gone on for
+    private static int currentDiceNumber = 1; //Dice number that changes during the animation
+    private static int finalDiceNumber; // The number the user rolls
+    private static float animationTimeDice; //Interval between dice number changes.
+    private static final float animationDiceSpeed = 0.2f; //how often the dice should change number during the animation
+    private static final float animationDuration = 2f; // How long the aninmations goes on
+    private static float totalAnimationTime; //How long the animation have gone on for
 
     //Dice position
-    private float diceX = 200;
-    private float diceY = 80;
+    private static final float diceX = 560;
+    private static final float diceY = 80;
 
     //Dice size
-    private float diceSize = 100;
+    private static final float diceSize = 100;
 
     public DieView() {
         font = new BitmapFont();
@@ -63,7 +63,7 @@ public class DieView implements Disposable {
     }
 
     private void drawButtonText(SpriteBatch sprites){
-        font.draw(sprites, "Roll", 60, 90);
+        font.draw(sprites, "Roll", buttonX-20, buttonY+10);
     }
 
     private void drawDice(int diceNumber, ShapeRenderer shapes){
@@ -149,9 +149,9 @@ public class DieView implements Disposable {
 
     private void drawResultText(SpriteBatch sprites){
 
-        String diceNumberText = "You rolled an: " +String.valueOf(finalDiceNumber);
+        String diceNumberText = String.valueOf(finalDiceNumber);
 
-        font.draw(sprites, diceNumberText, diceX-100, diceY +100);
+        font.draw(sprites, diceNumberText, diceX, diceY+100);
     }
 
     public boolean isOverlappingRollButton(int screenX, int screenY) {
