@@ -10,11 +10,17 @@ public class Piece {
     private int x;
     private int y;
     private boolean selected;
+    private final int spawnX;
+    private final int spawnY;
 
-    protected Piece(PlayerId owner) {
+    protected Piece(PlayerId owner, int x, int y) {
         this.owner = owner;
         observers = new ArrayList<>();
         selected = false;
+        this.x = x;
+        this.y = y;
+        this.spawnX = x;
+        this.spawnY = y;
     }
 
     public PlayerId getOwner() { return owner; }
@@ -38,6 +44,23 @@ public class Piece {
             }
         }
         return normalNext;
+    }
+
+    private void returnToHome() {
+        int prevX = x;
+        int prevY = y;
+
+        Board board = parentTile.getBoard();
+
+        Tile homeTile = board.getTile(spawnX, spawnY);
+
+        parentTile.clearOccupant();
+
+        homeTile.setOccupant(this);
+
+        for (PieceObserver observer : observers) {
+            observer.onMove(prevX, prevY);
+        }
     }
 
 
@@ -77,7 +100,7 @@ public class Piece {
         if (occupant != null && occupant.getOwner() == owner) return false;
 
         if (occupant != null) {
-            occupant.despawn();
+            occupant.returnToHome();
         }
 
         // Handles scoring when goal tile reached

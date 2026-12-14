@@ -37,7 +37,7 @@ public class Model {
     public Board getBoard() { return board; }
 
     public void createPiece(PlayerId player, Tile tile) {
-        Piece piece = new Piece(player);
+        Piece piece = new Piece(player, tile.getX(), tile.getY());
         tile.setOccupant(piece);
         for (ModelObserver observer : observers) observer.onPieceSpawn(piece);
     }
