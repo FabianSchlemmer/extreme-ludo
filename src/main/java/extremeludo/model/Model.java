@@ -9,7 +9,7 @@ public class Model {
     private int rolled;
     private final int[] points = new int[4];
     private PlayerId winner = null; 
-    private static final int winningPoints = 4; 
+    private static final int winningPoints = 1; 
     private Die die;
 
     public Model() {
