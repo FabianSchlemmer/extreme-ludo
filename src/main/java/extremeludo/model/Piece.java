@@ -40,20 +40,27 @@ public class Piece {
         return normalNext;
     }
 
+
     public boolean tryMoveTo(Tile tile) {
-        
-        if (parentTile == null) return false; // prevent despawned pieces from moving
+        // prevent despawned pieces from moving
+        if (parentTile == null) return false;
         
         Model model = parentTile.getBoard().getModel();
         
-        if (model.isGameOver()) return false; // prevent movement after game is finished 
+        if (model.isGameOver() || model.getState() != State.ROLLED) return false; // prevent movement after game is finished
         
         int rolled = model.getRoll();
-        
-        if (rolled <= 0) return false;
+
+        if(getTile() != null && 
+            getTile().isHomeFor(owner) && rolled != 1 && rolled != 6) {
+                System.out.println("You cant move from home");
+
+                return false;
+            }
 
         Tile destination = parentTile;
         while (rolled > 0) {
+
             destination = getNextTile(destination);
             if (destination == null) return false;
             rolled--;
@@ -61,16 +68,21 @@ public class Piece {
             // Stop movement when goal has been reached 
             if (destination.isGoal()) { break; } 
         
-        
         }
 
-        // TODO: handle kicking enemy pieces
-        if (destination != tile || destination.getOccupant() != null) return false;
+        if (destination != tile) return false;
+
+        Piece occupant = destination.getOccupant();
+
+        if (occupant != null && occupant.getOwner() == owner) return false;
+
+        if (occupant != null) {
+            occupant.despawn();
+        }
 
         // Handles scoring when goal tile reached
         if (destination.isGoal()) {
 
-            model.clearRoll();
             despawn();
             model.awardPoint(owner);
             
@@ -78,16 +90,17 @@ public class Piece {
             System.out.println(
                 owner + " points: " + model.getPoints(owner)
             );
-            
-            return true;
 
+            model.setState(State.MOVED);
+            return true;
         }
 
         int prevX = x;
         int prevY = y;
         parentTile.clearOccupant();
         destination.setOccupant(this);
-        model.clearRoll();
+
+        model.setState(State.MOVED);
 
         for (PieceObserver observer : observers) observer.onMove(prevX, prevY);
 
@@ -96,16 +109,13 @@ public class Piece {
 
     // helper method for despawning
     private void despawn() {
-
         deselect();
         parentTile.clearOccupant();
 
         for (PieceObserver observer : observers) {
             observer.onDespawn();
         }
-
     }
-
 
     public void select() {
         if (selected) return;

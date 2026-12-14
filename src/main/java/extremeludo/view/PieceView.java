@@ -15,6 +15,8 @@ public class PieceView implements PieceObserver {
             { -20, -5 },
             { 20, -5 }
     };
+
+    private View view;
     private Piece piece;
     private Color color;
     private Color outlineColor;
@@ -22,7 +24,8 @@ public class PieceView implements PieceObserver {
     private float y;
     private boolean despawned = false;
 
-    public PieceView(Piece piece, Color color) {
+    public PieceView(View view, Piece piece, Color color) {
+        this.view = view;
         this.piece = piece;
         this.color = color;
         outlineColor = Color.BLACK;
@@ -34,8 +37,8 @@ public class PieceView implements PieceObserver {
 
     @Override
     public void onMove(int prevX, int prevY) {
-        x = View.getScreenX(piece.getX());
-        y = View.getScreenY(piece.getY());
+        updatePosition();
+        view.contextButton.enable();
     }
 
     @Override
