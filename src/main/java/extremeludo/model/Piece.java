@@ -17,6 +17,20 @@ public class Piece {
         selected = false;
     }
 
+    public void select() {
+        if (selected) return;
+
+        selected = true;
+        for (PieceObserver observer : observers) observer.onSelect();
+    }
+
+    public void deselect() {
+        if (!selected) return;
+
+        selected = false;
+        for (PieceObserver observer : observers) observer.onDeselect();
+    }
+
     public PlayerId getOwner() { return owner; }
 
     public void registerObserver(PieceObserver observer) { observers.add(observer); }
@@ -26,20 +40,6 @@ public class Piece {
     public int getY() { return y; }
 
     public boolean isSelected() { return selected; }
-
-    private Tile getNextTile(Tile current) {
-        Tile normalNext = null;
-        for (Tile next : current.getNext()) {
-            if (next.isExclusiveFor(owner)) {
-                return next;
-            }
-            if (!next.isExclusive()) {
-                normalNext = next;
-            }
-        }
-        return normalNext;
-    }
-
 
     public boolean tryMoveTo(Tile tile) {
         // prevent despawned pieces from moving
@@ -93,6 +93,27 @@ public class Piece {
         return true;
     }
 
+    protected void setX(int newX) { x = newX; }
+
+    protected void setY(int newY) { y = newY; }
+
+    protected void setParent (Tile tile) { parentTile = tile; }
+
+    protected Tile getTile() { return parentTile; }
+
+    private Tile getNextTile(Tile current) {
+        Tile normalNext = null;
+        for (Tile next : current.getNext()) {
+            if (next.isExclusiveFor(owner)) {
+                return next;
+            }
+            if (!next.isExclusive()) {
+                normalNext = next;
+            }
+        }
+        return normalNext;
+    }
+
     // helper method for despawning
     private void despawn() {
         deselect();
@@ -102,26 +123,4 @@ public class Piece {
             observer.onDespawn();
         }
     }
-
-    public void select() {
-        if (selected) return;
-
-        selected = true;
-        for (PieceObserver observer : observers) observer.onSelect();
-    }
-
-    public void deselect() {
-        if (!selected) return;
-
-        selected = false;
-        for (PieceObserver observer : observers) observer.onDeselect();
-    }
-
-    protected void setX(int newX) { x = newX; }
-
-    protected void setY(int newY) { y = newY; }
-
-    protected void setParent (Tile tile) { parentTile = tile; }
-
-    protected Tile getTile() { return parentTile; }
 }
