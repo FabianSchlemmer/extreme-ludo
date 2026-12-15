@@ -27,15 +27,17 @@ public class WinningScreen extends InputAdapter implements Disposable {
     private final BitmapFont font;
     private final GlyphLayout layout;
     private final Runnable restartGame;
+    private final Runnable returnToMenu;
 
     private final Rectangle restartButton = new Rectangle(200, 300, 400, 70);
 
     private final Rectangle exitButton = new Rectangle(200, 200, 400, 70);
 
-    public WinningScreen(PlayerId winner, Runnable restartGame) {
+    public WinningScreen(PlayerId winner, Runnable restartGame, Runnable returnToMenu) {
 
         this.winner = winner;
         this.restartGame = restartGame;
+        this.returnToMenu = returnToMenu;
 
         camera = new OrthographicCamera();
 
@@ -108,7 +110,7 @@ public class WinningScreen extends InputAdapter implements Disposable {
         );
 
         drawCenteredText(
-                "Exit Game",
+                "Main Menu",
                 245, 2f, Color.WHITE
         );
 
@@ -156,7 +158,7 @@ public class WinningScreen extends InputAdapter implements Disposable {
 
         if (exitButton.contains(position.x, position.y)) {
 
-            Gdx.app.exit();
+            Gdx.app.postRunnable(returnToMenu);;
             return true;
         }
 

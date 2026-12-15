@@ -7,6 +7,7 @@ import extremeludo.controller.Controller;
 import extremeludo.model.CreatePieces;
 import extremeludo.model.Model;
 import extremeludo.model.PlayerId;
+import extremeludo.view.MainMenuScreen;
 import extremeludo.view.View;
 import extremeludo.view.WinningScreen;
 
@@ -16,14 +17,42 @@ public class ExtremeLudo extends ApplicationAdapter {
     private View view;
     private Controller controller;
 
-    private WinningScreen winningScreen;
+    private WinningScreen winningScreen; 
+    private MainMenuScreen mainMenuScreen;
 
     @Override
     public void create() {
-        startNewGame();
+        showMainMenu();
+    }
+
+    private void showMainMenu() {
+
+    if (winningScreen != null) {
+        winningScreen.dispose();
+        winningScreen = null;
+    }
+
+    if (view != null) {
+        view.dispose();
+        view = null;
+    }
+
+    if (mainMenuScreen == null) {
+
+        mainMenuScreen = new MainMenuScreen(
+                this::startNewGame
+        );
+    }
+
+    Gdx.input.setInputProcessor(mainMenuScreen);
     }
 
     private void startNewGame() {
+
+        if (mainMenuScreen != null) {
+            mainMenuScreen.dispose();
+            mainMenuScreen = null;
+        }
 
         // Dispose of previous winning screen
         if (winningScreen != null) {
@@ -86,7 +115,8 @@ public class ExtremeLudo extends ApplicationAdapter {
 
         winningScreen = new WinningScreen(
                 model.getWinner(),
-                this::startNewGame
+                this::startNewGame,
+                this::showMainMenu
         );
 
         CreatePieces.createHomePieces(model);
@@ -98,7 +128,10 @@ public class ExtremeLudo extends ApplicationAdapter {
     @Override
     public void resize(int width, int height) {
 
-        if (winningScreen != null) {
+        if (mainMenuScreen != null) {
+            mainMenuScreen.resize(width, height);
+
+        } else if (winningScreen != null) {
             winningScreen.resize(width, height);
 
         } else if (view != null) {
@@ -109,8 +142,12 @@ public class ExtremeLudo extends ApplicationAdapter {
     @Override
     public void render() {
 
-        if (model.isGameOver()) {
+        if (mainMenuScreen != null) { 
+            
+            mainMenuScreen.update(); 
 
+        } else if (model.isGameOver()) {
+            
             if (winningScreen == null) {
                 showWinningScreen();
             }
@@ -118,7 +155,6 @@ public class ExtremeLudo extends ApplicationAdapter {
             winningScreen.update();
 
         } else {
-
             model.update();
             view.update();
         }
@@ -127,6 +163,10 @@ public class ExtremeLudo extends ApplicationAdapter {
     @Override
     public void dispose() {
 
+        if (mainMenuScreen != null) {
+            mainMenuScreen.dispose();
+        }
+       
         if (winningScreen != null) {
             winningScreen.dispose();
         }

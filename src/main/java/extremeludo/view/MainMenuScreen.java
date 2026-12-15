@@ -47,7 +47,7 @@ public class MainMenuScreen extends InputAdapter
         viewport = new FitViewport(800, 800, camera);
 
         background = new Texture(
-                Gdx.files.internal("main_menu.png")
+                Gdx.files.internal("assets/Ludo_main_menu.png")
         );
 
         sprites = new SpriteBatch();
