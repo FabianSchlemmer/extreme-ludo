@@ -23,6 +23,9 @@ public class Controller implements ModelObserver, ViewObserver {
     public void onTurnStart(PlayerId player) {}
 
     @Override
+    public void onTurnEnd() {}
+
+    @Override
     public void onPieceClick(Piece piece) {
         if (model.isGameOver()) return;
 

@@ -38,7 +38,6 @@ public class PieceView implements PieceObserver {
     @Override
     public void onMove(int prevX, int prevY) {
         updatePosition();
-        view.contextButton.enable();
     }
 
     @Override

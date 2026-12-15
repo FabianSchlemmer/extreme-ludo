@@ -40,6 +40,12 @@ public class Model {
         rolled = die.roll();
         for (ModelObserver observer : observers) observer.onDieRoll(currentPlayer, rolled);
         state = State.ROLLED;
+
+        for (Piece piece : board.getPieces()) {
+            if (piece.getOwner() == currentPlayer && piece.canMove()) return;
+        }
+
+        consumeMove();
     }
 
     public int getRoll() { return rolled; }
@@ -50,7 +56,10 @@ public class Model {
 
     public PlayerId getWinner() { return winner; }
 
-    protected void setState(State state) { this.state = state; }
+    protected void consumeMove() {
+        state = State.MOVED;
+        for (ModelObserver observer : observers) observer.onTurnEnd();
+    }
 
     protected void clearRoll() { rolled = 0; }
 
