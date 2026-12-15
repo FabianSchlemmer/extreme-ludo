@@ -4,10 +4,10 @@ import com.badlogic.gdx.ApplicationAdapter;
 import com.badlogic.gdx.Gdx;
 
 import extremeludo.controller.Controller;
+import extremeludo.model.CreatePieces;
 import extremeludo.model.Model;
 import extremeludo.model.PlayerId;
 import extremeludo.view.View;
-import extremeludo.model.CreatePieces;
 import extremeludo.view.WinningScreen;
 
 public class ExtremeLudo extends ApplicationAdapter {
