@@ -51,23 +51,16 @@ public class Piece {
         
         int rolled = model.getRoll();
 
-        if(getTile() != null && 
-            getTile().isHomeFor(owner) && rolled != 1 && rolled != 6) {
-                System.out.println("You cant move from home");
-
-                return false;
-            }
+        if (parentTile.isHomeFor(owner) && rolled != 1 && rolled != 6) return false;
 
         Tile destination = parentTile;
         while (rolled > 0) {
-
             destination = getNextTile(destination);
             if (destination == null) return false;
             rolled--;
 
             // Stop movement when goal has been reached 
-            if (destination.isGoal()) { break; } 
-        
+            if (destination.isGoal()) break;
         }
 
         if (destination != tile) return false;
@@ -82,15 +75,8 @@ public class Piece {
 
         // Handles scoring when goal tile reached
         if (destination.isGoal()) {
-
             despawn();
             model.awardPoint(owner);
-            
-            // Temp testing
-            System.out.println(
-                owner + " points: " + model.getPoints(owner)
-            );
-
             model.setState(State.MOVED);
             return true;
         }

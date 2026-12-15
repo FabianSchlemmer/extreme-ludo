@@ -30,17 +30,9 @@ public class Model {
         for (ModelObserver observer : observers) observer.onTurnStart(currentPlayer);
     }
 
-    public void update() {}
-
     public void registerObserver(ModelObserver observer) { observers.add(observer); }
 
     public Board getBoard() { return board; }
-
-    public void createPiece(PlayerId player, Tile tile) {
-        Piece piece = new Piece(player);
-        tile.setOccupant(piece);
-        for (ModelObserver observer : observers) observer.onPieceSpawn(piece);
-    }
 
     public void rollDie() {
         if (isGameOver() || state != State.TURN_START) return;

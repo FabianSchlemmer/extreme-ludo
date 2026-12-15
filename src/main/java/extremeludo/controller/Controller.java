@@ -15,9 +15,6 @@ public class Controller implements ModelObserver, ViewObserver {
     }
 
     @Override
-    public void onPieceSpawn(Piece piece) {}
-
-    @Override
     public void onDieRoll(PlayerId player, int result) {
         currentPlayer = player;
     }
