@@ -74,20 +74,20 @@ public class View extends InputAdapter implements Disposable, ModelObserver {
     }
 
     // Convert from Board space to Screen space
-    public static float getScreenX(int x) {
+    public float getScreenX(int x) {
         return (x + 1) * getSpacing();
     }
 
     // Convert from Board space to Screen space
-    public static float getScreenY(int y) {
+    public float getScreenY(int y) {
         return VIEW_BORDER - (y + 1) * getSpacing();
     }
 
     // Convert from Screen space to Board space
-    public static int getBoardX(float screenX) { return Math.round(screenX / getSpacing()) - 1; }
+    public int getBoardX(float screenX) { return Math.round(screenX / getSpacing()) - 1; }
 
     // Convert from Screen space to Board space
-    public static int getBoardY(float screenY) {
+    public int getBoardY(float screenY) {
         return Math.round((VIEW_BORDER - screenY) / getSpacing()) - 1;
     }
 
@@ -272,5 +272,5 @@ public class View extends InputAdapter implements Disposable, ModelObserver {
         }
     }
 
-    private static float getSpacing() { return VIEW_BORDER / (float)(Board.HEIGHT + 1); }
+    private float getSpacing() { return VIEW_BORDER / (float)(model.getBoard().getHeight() + 1); }
 }

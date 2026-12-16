@@ -5,16 +5,13 @@ import java.util.Iterator;
 import java.util.List;
 
 public class Board {
-    public static final int WIDTH = 11;
-    public static final int HEIGHT = 11;
-
     private Model parentModel;
     private Tile[][] board;
     private List<Piece> pieces;
 
-    public Board(Model model) {
+    public Board(Model model, int width, int height) {
         parentModel = model;
-        board = new Tile[WIDTH][HEIGHT];
+        board = new Tile[width][height];
         pieces = new ArrayList<>();
     }
 
@@ -26,8 +23,8 @@ public class Board {
             { advance(); }
 
             private void advance() {
-                while (nextY < HEIGHT) {
-                    if (nextX >= WIDTH) {
+                while (nextY < getHeight()) {
+                    if (nextX >= getWidth()) {
                         nextX = 0;
                         nextY++;
                     } else {
@@ -39,7 +36,7 @@ public class Board {
 
             @Override
             public boolean hasNext() {
-                return nextX < WIDTH && nextY < HEIGHT;
+                return nextX < getWidth() && nextY < getHeight();
             }
 
             @Override
@@ -52,8 +49,16 @@ public class Board {
         };
     }
 
+    public int getWidth() {
+        return board.length;
+    }
+
+    public int getHeight() {
+        return board[0].length;
+    }
+
     public Tile getTile(int x, int y) {
-        if (x < 0 || x >= WIDTH || y < 0 || y >= HEIGHT) return null;
+        if (x < 0 || x >= getWidth() || y < 0 || y >= getHeight()) return null;
 
         return board[x][y];
     }

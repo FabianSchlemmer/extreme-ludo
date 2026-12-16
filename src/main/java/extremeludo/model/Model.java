@@ -14,10 +14,10 @@ public class Model {
     private static final int winningPoints = 4;
     private Die die;
 
-    public Model() {
+    public Model(int width, int height) {
         state = State.TURN_START;
         currentPlayer = PlayerId.P1;
-        board = new Board(this);
+        board = new Board(this, width, height);
         observers = new ArrayList<>();
         die = new Die();
     }

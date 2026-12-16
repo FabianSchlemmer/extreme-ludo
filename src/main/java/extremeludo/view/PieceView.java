@@ -90,7 +90,7 @@ public class PieceView implements PieceObserver {
     */
 
     private void updatePosition() {
-        x = View.getScreenX(piece.getX());
-        y = View.getScreenY(piece.getY());
+        x = view.getScreenX(piece.getX());
+        y = view.getScreenY(piece.getY());
     }
 }
