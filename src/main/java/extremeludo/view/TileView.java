@@ -5,7 +5,7 @@ import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import extremeludo.model.Tile;
 
 public class TileView {
-    private View view;
+    private BoardView board;
     private Tile tile;
 
     private Color color;
@@ -15,21 +15,21 @@ public class TileView {
     private float radius;
     private final float BORDER_THICKNESS = 4;
 
-    public TileView(View view, Tile tile, Color color, float screenX, float screenY) {
-        this.view = view;
+    public TileView(BoardView board, Tile tile, Color color, float screenX, float screenY) {
+        this.board = board;
         this.tile = tile;
 
         this.color = color;
         this.screenX = screenX;
         this.screenY = screenY;
 
-        radius = view.getSpacing() / 3;
+        radius = board.getSpacing() / 3;
     }
 
     public Tile getModel() { return tile; }
 
     public void display(ShapeRenderer shapes) {
-        radius = view.getSpacing() / 3;
+        radius = board.getSpacing() / 3;
         shapes.setColor(Color.BLACK);
         shapes.circle(screenX, screenY, radius + BORDER_THICKNESS);
         shapes.setColor(color);
@@ -37,8 +37,8 @@ public class TileView {
     }
 
     public boolean isOverlapping(float screenX, float screenY) {
-        float x = view.getScreenX(tile.getX());
-        float y = view.getScreenY(tile.getY());
-        return (x - screenX) * (x - screenX) + (y - screenY) * (y - screenY) <= radius * radius;
+        return (this.screenX - screenX) * (this.screenX - screenX) +
+                (this.screenY - screenY) * (this.screenY - screenY) <=
+                radius * radius;
     }
 }
