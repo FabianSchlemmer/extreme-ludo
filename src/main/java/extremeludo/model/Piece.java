@@ -10,11 +10,15 @@ public class Piece {
     private int x;
     private int y;
     private boolean selected;
+    private final int spawnX;
+    private final int spawnY;
 
-    protected Piece(PlayerId owner) {
+    protected Piece(PlayerId owner, Tile spawnTile) {
         this.owner = owner;
         observers = new ArrayList<>();
         selected = false;
+        this.spawnX = spawnTile.getX();
+        this.spawnY = spawnTile.getY();
     }
 
     public void select() {
@@ -70,8 +74,8 @@ public class Piece {
         if (destination == null || destination != tile) return false;
 
         Piece occupant = destination.getOccupant();
-        // TODO: handle sending piece back to home (instead of despawn)
-        if (occupant != null) { occupant.despawn(); }
+
+        if (occupant != null) { occupant.returnToHome(); }
 
         // Handles scoring when goal tile reached
         if (destination.isGoal()) {
@@ -126,6 +130,23 @@ public class Piece {
             }
         }
         return normalNext;
+    }
+
+    private void returnToHome() {
+        int prevX = x;
+        int prevY = y;
+
+        Board board = parentTile.getBoard();
+
+        Tile homeTile = board.getTile(spawnX, spawnY);
+
+        parentTile.clearOccupant();
+
+        homeTile.setOccupant(this);
+
+        for (PieceObserver observer : observers) {
+            observer.onMove(prevX, prevY);
+        }
     }
 
     // helper method for despawning

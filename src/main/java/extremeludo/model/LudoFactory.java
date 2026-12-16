@@ -123,7 +123,7 @@ public class LudoFactory {
     }
 
     private static void createPiece(Board board, PlayerId player, Tile tile) {
-        Piece piece = new Piece(player);
+        Piece piece = new Piece(player, tile);
         tile.setOccupant(piece);
         board.addPiece(piece);
     }
