@@ -230,37 +230,25 @@ public class View extends InputAdapter implements Disposable, ModelObserver {
             case P1_START -> {
                 return new Color(1f, 0.6f, 0.6f, 1f);
             }
-            case P1_EXCLUSIVE -> {
-                return Color.RED;
-            }
-            case P1_HOME -> {
+            case P1_EXCLUSIVE, P1_HOME -> {
                 return Color.RED;
             }
             case P2_START -> {
                 return new Color(0.4f, 0.4f, 1f, 1f);
             }
-            case P2_EXCLUSIVE -> {
-                return Color.BLUE;
-            }
-            case P2_HOME -> {
+            case P2_EXCLUSIVE, P2_HOME -> {
                 return Color.BLUE;
             }
             case P3_START -> {
                 return new Color(0.4f, 1f, 0.4f, 1f);
             }
-            case P3_EXCLUSIVE -> {
-                return Color.GREEN;
-            }
-            case P3_HOME -> {
+            case P3_EXCLUSIVE, P3_HOME -> {
                 return Color.GREEN;
             }
             case P4_START -> {
                 return new Color(1f, 1f, 0.4f, 1f);
             }
-            case P4_EXCLUSIVE -> {
-                return Color.YELLOW;
-            }
-            case P4_HOME -> {
+            case P4_EXCLUSIVE, P4_HOME -> {
                 return Color.YELLOW;
             }
             case GOAL -> {
