@@ -27,37 +27,32 @@ public class WinningScreen extends InputAdapter implements Disposable {
     private final BitmapFont font;
     private final GlyphLayout layout;
     private final Runnable restartGame;
+    private final Runnable returnToMenu;
 
     private final Rectangle restartButton = new Rectangle(200, 300, 400, 70);
 
     private final Rectangle exitButton = new Rectangle(200, 200, 400, 70);
 
-    public WinningScreen(PlayerId winner, Runnable restartGame) {
-
+    public WinningScreen(PlayerId winner, Runnable restartGame, Runnable returnToMenu) {
         this.winner = winner;
         this.restartGame = restartGame;
+        this.returnToMenu = returnToMenu;
 
         camera = new OrthographicCamera();
 
-        viewport = new FitViewport(
-                View.VIEW_BORDER,
-                View.VIEW_BORDER,
-                camera
-        );
+        viewport = new FitViewport(View.VIEW_BORDER, View.VIEW_BORDER, camera);
 
         shapes = new ShapeRenderer();
         sprites = new SpriteBatch();
         font = new BitmapFont();
         layout = new GlyphLayout();
 
-        resize(Gdx.graphics.getWidth(),
-               Gdx.graphics.getHeight());
+        resize(Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
     }
 
     public void resize(int width, int height) { viewport.update(width, height, true); }
 
     public void update() {
-
         ScreenUtils.clear(0.867f, 0.733f, 0.533f, 1);
         viewport.apply();
 
@@ -66,20 +61,10 @@ public class WinningScreen extends InputAdapter implements Disposable {
         shapes.begin(ShapeRenderer.ShapeType.Filled);
 
         shapes.setColor(Color.FOREST);
-        shapes.rect(
-                restartButton.x,
-                restartButton.y,
-                restartButton.width,
-                restartButton.height
-        );
+        shapes.rect(restartButton.x, restartButton.y, restartButton.width, restartButton.height);
 
         shapes.setColor(Color.BROWN);
-        shapes.rect(
-                exitButton.x,
-                exitButton.y,
-                exitButton.width,
-                exitButton.height
-        );
+        shapes.rect(exitButton.x, exitButton.y, exitButton.width, exitButton.height);
 
         shapes.end();
 
@@ -87,49 +72,30 @@ public class WinningScreen extends InputAdapter implements Disposable {
         sprites.setProjectionMatrix(camera.combined);
         sprites.begin();
 
-        drawCenteredText(
-                "Congratulations!",
-                650, 3f, Color.BLACK
-        );
+        drawCenteredText("Congratulations!", 650, 3f, Color.BLACK);
 
-        drawCenteredText(
-                "Player " + (winner.ordinal() + 1) + " wins!",
-                550, 4f, getWinnerColor()
-        );
+        drawCenteredText("Player " + (winner.ordinal() + 1) + " wins!", 550, 4f, getWinnerColor());
 
-        drawCenteredText(
-                "4 points scored",
-                470, 2f, Color.BLACK
-        );
+        drawCenteredText("4 points scored", 470, 2f, Color.BLACK);
 
-        drawCenteredText(
-                "Play Again",
-                345, 2f, Color.WHITE
-        );
+        drawCenteredText("Play Again", 345, 2f, Color.WHITE);
 
-        drawCenteredText(
-                "Exit Game",
-                245, 2f, Color.WHITE
-        );
+        drawCenteredText("Main Menu", 245, 2f, Color.WHITE);
 
         sprites.end();
     }
 
-    private void drawCenteredText(
-            String text, float y, float scale, Color color) {
-
+    private void drawCenteredText(String text, float y, float scale, Color color) {
         font.getData().setScale(scale);
         font.setColor(color);
 
         layout.setText(font, text);
 
         float x = (View.VIEW_BORDER - layout.width) / 2;
-
         font.draw(sprites, layout, x, y);
     }
 
     private Color getWinnerColor() {
-
         return switch (winner) {
             case P1 -> Color.RED;
             case P2 -> Color.BLUE;
@@ -139,24 +105,19 @@ public class WinningScreen extends InputAdapter implements Disposable {
     }
 
     @Override
-    public boolean touchDown(
-            int screenX, int screenY, int pointer, int button) {
-
+    public boolean touchDown(int screenX, int screenY, int pointer, int button) {
         if (button != Input.Buttons.LEFT) return false;
 
         Vector2 position = new Vector2(screenX, screenY);
-
         viewport.unproject(position);
 
         if (restartButton.contains(position.x, position.y)) {
-
             Gdx.app.postRunnable(restartGame);
             return true;
         }
 
         if (exitButton.contains(position.x, position.y)) {
-
-            Gdx.app.exit();
+            Gdx.app.postRunnable(returnToMenu);;
             return true;
         }
 
@@ -165,7 +126,6 @@ public class WinningScreen extends InputAdapter implements Disposable {
 
     @Override
     public void dispose() {
-
         shapes.dispose();
         sprites.dispose();
         font.dispose();
