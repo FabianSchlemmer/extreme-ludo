@@ -21,6 +21,20 @@ public class Piece {
         this.spawnY = spawnTile.getY();
     }
 
+    public void select() {
+        if (selected) return;
+
+        selected = true;
+        for (PieceObserver observer : observers) observer.onSelect();
+    }
+
+    public void deselect() {
+        if (!selected) return;
+
+        selected = false;
+        for (PieceObserver observer : observers) observer.onDeselect();
+    }
+
     public PlayerId getOwner() { return owner; }
 
     public void registerObserver(PieceObserver observer) { observers.add(observer); }
@@ -30,6 +44,80 @@ public class Piece {
     public int getY() { return y; }
 
     public boolean isSelected() { return selected; }
+
+    public boolean canMove() {
+        // prevent despawned pieces from moving
+        if (parentTile == null) return false;
+
+        Model model = parentTile.getBoard().getModel();
+        // prevent movement after game is finished
+        if (model.isGameOver() || model.getState() != State.ROLLED) return false;
+
+        int rolled = model.getRoll();
+        if (parentTile.isHomeFor(owner) && rolled != 1 && rolled != 6) return false;
+
+        Tile destination = getReachableTile(rolled);
+        if (destination == null) return false;
+        Piece occupant = destination.getOccupant();
+        if (occupant != null && occupant.getOwner() == owner) return false;
+
+        return true;
+    }
+
+    public boolean tryMoveTo(Tile tile) {
+        if (!canMove()) return false;
+        
+        Model model = parentTile.getBoard().getModel();
+        
+        int rolled = model.getRoll();
+        Tile destination = getReachableTile(rolled);
+        if (destination == null || destination != tile) return false;
+
+        Piece occupant = destination.getOccupant();
+
+        if (occupant != null) { occupant.returnToHome(); }
+
+        // Handles scoring when goal tile reached
+        if (destination.isGoal()) {
+            despawn();
+            model.awardPoint(owner);
+            model.consumeMove();
+            return true;
+        }
+
+        int prevX = x;
+        int prevY = y;
+        parentTile.clearOccupant();
+        destination.setOccupant(this);
+
+        model.consumeMove();
+
+        for (PieceObserver observer : observers) observer.onMove(prevX, prevY);
+
+        return true;
+    }
+
+    protected void setX(int newX) { x = newX; }
+
+    protected void setY(int newY) { y = newY; }
+
+    protected void setParent (Tile tile) { parentTile = tile; }
+
+    protected Tile getTile() { return parentTile; }
+
+    private Tile getReachableTile(int steps) {
+        Tile destination = parentTile;
+        while (steps > 0) {
+            destination = getNextTile(destination);
+            if (destination == null) return null;
+            steps--;
+
+            // Stop movement when goal has been reached
+            if (destination.isGoal()) break;
+        }
+
+        return destination;
+    }
 
     private Tile getNextTile(Tile current) {
         Tile normalNext = null;
@@ -61,73 +149,6 @@ public class Piece {
         }
     }
 
-
-    public boolean tryMoveTo(Tile tile) {
-        // prevent despawned pieces from moving
-        if (parentTile == null) return false;
-        
-        Model model = parentTile.getBoard().getModel();
-        
-        if (model.isGameOver() || model.getState() != State.ROLLED) return false; // prevent movement after game is finished
-        
-        int rolled = model.getRoll();
-
-        if(getTile() != null && 
-            getTile().isHomeFor(owner) && rolled != 1 && rolled != 6) {
-                System.out.println("You cant move from home");
-
-                return false;
-            }
-
-        Tile destination = parentTile;
-        while (rolled > 0) {
-
-            destination = getNextTile(destination);
-            if (destination == null) return false;
-            rolled--;
-
-            // Stop movement when goal has been reached 
-            if (destination.isGoal()) { break; } 
-        
-        }
-
-        if (destination != tile) return false;
-
-        Piece occupant = destination.getOccupant();
-
-        if (occupant != null && occupant.getOwner() == owner) return false;
-
-        if (occupant != null) {
-            occupant.returnToHome();
-        }
-
-        // Handles scoring when goal tile reached
-        if (destination.isGoal()) {
-
-            despawn();
-            model.awardPoint(owner);
-            
-            // Temp testing
-            System.out.println(
-                owner + " points: " + model.getPoints(owner)
-            );
-
-            model.setState(State.MOVED);
-            return true;
-        }
-
-        int prevX = x;
-        int prevY = y;
-        parentTile.clearOccupant();
-        destination.setOccupant(this);
-
-        model.setState(State.MOVED);
-
-        for (PieceObserver observer : observers) observer.onMove(prevX, prevY);
-
-        return true;
-    }
-
     // helper method for despawning
     private void despawn() {
         deselect();
@@ -137,26 +158,4 @@ public class Piece {
             observer.onDespawn();
         }
     }
-
-    public void select() {
-        if (selected) return;
-
-        selected = true;
-        for (PieceObserver observer : observers) observer.onSelect();
-    }
-
-    public void deselect() {
-        if (!selected) return;
-
-        selected = false;
-        for (PieceObserver observer : observers) observer.onDeselect();
-    }
-
-    protected void setX(int newX) { x = newX; }
-
-    protected void setY(int newY) { y = newY; }
-
-    protected void setParent (Tile tile) { parentTile = tile; }
-
-    protected Tile getTile() { return parentTile; }
 }

@@ -16,7 +16,7 @@ public class PieceView implements PieceObserver {
             { 20, -5 }
     };
 
-    private View view;
+    private BoardView board;
     private Piece piece;
     private Color color;
     private Color outlineColor;
@@ -24,8 +24,8 @@ public class PieceView implements PieceObserver {
     private float y;
     private boolean despawned = false;
 
-    public PieceView(View view, Piece piece, Color color) {
-        this.view = view;
+    public PieceView(BoardView board, Piece piece, Color color) {
+        this.board = board;
         this.piece = piece;
         this.color = color;
         outlineColor = Color.BLACK;
@@ -38,7 +38,6 @@ public class PieceView implements PieceObserver {
     @Override
     public void onMove(int prevX, int prevY) {
         updatePosition();
-        view.contextButton.enable();
     }
 
     @Override
@@ -79,19 +78,8 @@ public class PieceView implements PieceObserver {
                 HEAD_RADIUS * HEAD_RADIUS;
     }
 
-    /*
-    public void display(ShapeRenderer shapes) {
-        //shapes.setColor(Color.BLACK);
-        //shapes.triangle(x, y + 12, x - 16, y - 14, x + 16, y - 14);
-        //shapes.circle(x, y + 11, 11);
-        shapes.setColor(color);
-        shapes.triangle(x, y + 11, x - 15, y - 13, x + 15, y - 13);
-        shapes.circle(x, y + 11, 10);
-    }
-    */
-
     private void updatePosition() {
-        x = View.getScreenX(piece.getX());
-        y = View.getScreenY(piece.getY());
+        x = board.getView().getScreenX(piece.getX());
+        y = board.getView().getScreenY(piece.getY());
     }
 }

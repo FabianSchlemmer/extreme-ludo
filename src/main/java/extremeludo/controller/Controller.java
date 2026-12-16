@@ -15,15 +15,15 @@ public class Controller implements ModelObserver, ViewObserver {
     }
 
     @Override
-    public void onPieceSpawn(Piece piece) {}
-
-    @Override
     public void onDieRoll(PlayerId player, int result) {
         currentPlayer = player;
     }
 
     @Override
     public void onTurnStart(PlayerId player) {}
+
+    @Override
+    public void onTurnEnd() {}
 
     @Override
     public void onPieceClick(Piece piece) {

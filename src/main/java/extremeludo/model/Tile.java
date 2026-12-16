@@ -24,40 +24,40 @@ public class Tile {
     }
 
     private Board parentBoard;
-    private final Type type;
-    private final int x;
-    private final int y;
+    private final Type TYPE;
+    private final int X;
+    private final int Y;
     private List<Tile> previous;
     private List<Tile> next;
     private Piece occupant;
 
     public Tile(Board board, Type type, int x, int y) {
         parentBoard = board;
-        this.type = type;
-        this.x = x;
-        this.y = y;
+        this.TYPE = type;
+        this.X = x;
+        this.Y = y;
         previous = new ArrayList<>();
         next = new ArrayList<>();
     }
 
     public Type getType() {
-        return type;
+        return TYPE;
     }
 
     public int getX() {
-        return x;
+        return X;
     }
 
     public int getY() {
-        return y;
+        return Y;
     }
 
     public Piece getOccupant() { return occupant; }
 
     public void setOccupant(Piece piece) {
         occupant = piece;
-        piece.setX(x);
-        piece.setY(y);
+        piece.setX(X);
+        piece.setY(Y);
         piece.setParent(this);
     }
 
@@ -79,48 +79,34 @@ public class Tile {
     public boolean hasConnectionTo(Tile tile) { return previous.contains(tile) || next.contains(tile); }
 
     public boolean isExclusive() {
-        return type == Type.P1_EXCLUSIVE || type == Type.P2_EXCLUSIVE ||
-               type == Type.P3_EXCLUSIVE || type == Type.P4_EXCLUSIVE;
+        return TYPE == Type.P1_EXCLUSIVE || TYPE == Type.P2_EXCLUSIVE ||
+               TYPE == Type.P3_EXCLUSIVE || TYPE == Type.P4_EXCLUSIVE;
     }
 
     public boolean isGoal() {
-        return type == Type.GOAL;
+        return TYPE == Type.GOAL;
     }
 
     public boolean isExclusiveFor(PlayerId player) {
         return switch (player) {
-            case P1 -> type == Type.P1_EXCLUSIVE;
-            case P2 -> type == Type.P2_EXCLUSIVE;
-            case P3 -> type == Type.P3_EXCLUSIVE;
-            case P4 -> type == Type.P4_EXCLUSIVE;
+            case P1 -> TYPE == Type.P1_EXCLUSIVE;
+            case P2 -> TYPE == Type.P2_EXCLUSIVE;
+            case P3 -> TYPE == Type.P3_EXCLUSIVE;
+            case P4 -> TYPE == Type.P4_EXCLUSIVE;
         };
     }
 
-    public boolean isStart(){
-        return type == Type.P1_START || type == Type.P2_START ||
-               type == Type.P3_START || type == Type.P4_START;
-    };
-
-    public boolean isStartFor(PlayerId player) {
-        return switch (player) {
-            case P1 -> type == Type.P1_START;
-            case P2 -> type == Type.P2_START;
-            case P3 -> type == Type.P3_START;
-            case P4 -> type == Type.P4_START;
-        };
+    public boolean isHome() {
+         return TYPE == Type.P1_HOME || TYPE == Type.P2_HOME ||
+                TYPE == Type.P3_HOME || TYPE == Type.P4_HOME;
     }
-
-    public boolean isHome(){
-         return type == Type.P1_HOME || type == Type.P2_HOME ||
-               type == Type.P3_HOME || type == Type.P4_HOME;
-        };
 
     public boolean isHomeFor(PlayerId player) {
          return switch (player) {
-            case P1 -> type == Type.P1_HOME;
-            case P2 -> type == Type.P2_HOME;
-            case P3 -> type == Type.P3_HOME;
-            case P4 -> type == Type.P4_HOME;
+            case P1 -> TYPE == Type.P1_HOME;
+            case P2 -> TYPE == Type.P2_HOME;
+            case P3 -> TYPE == Type.P3_HOME;
+            case P4 -> TYPE == Type.P4_HOME;
         };
     }
 
