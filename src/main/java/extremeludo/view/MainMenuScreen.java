@@ -16,9 +16,7 @@ import com.badlogic.gdx.utils.Disposable;
 import com.badlogic.gdx.utils.ScreenUtils;
 import com.badlogic.gdx.utils.viewport.FitViewport;
 
-public class MainMenuScreen extends InputAdapter
-        implements Disposable {
-
+public class MainMenuScreen extends InputAdapter implements Disposable {
     private final OrthographicCamera camera;
     private final FitViewport viewport;
 
@@ -33,40 +31,29 @@ public class MainMenuScreen extends InputAdapter
     private final Color orange = Color.valueOf("FF9900");
     private final Color blue = Color.valueOf("1D5273");
 
-    private final Rectangle playButton =
-            new Rectangle(180, 220, 440, 100);
+    private final Rectangle playButton = new Rectangle(180, 220, 440, 100);
 
-    private final Rectangle exitButton =
-            new Rectangle(180, 85, 440, 100);
+    private final Rectangle exitButton = new Rectangle(180, 85, 440, 100);
 
     public MainMenuScreen(Runnable startGame) {
-
         this.startGame = startGame;
 
         camera = new OrthographicCamera();
         viewport = new FitViewport(800, 800, camera);
 
-        background = new Texture(
-                Gdx.files.internal("assets/Ludo_main_menu.png")
-        );
+        background = new Texture(Gdx.files.internal("assets/Ludo_main_menu.png"));
 
         sprites = new SpriteBatch();
         shapes = new ShapeRenderer();
         font = new BitmapFont();
         layout = new GlyphLayout();
 
-        resize(
-                Gdx.graphics.getWidth(),
-                Gdx.graphics.getHeight()
-        );
+        resize(Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
     }
 
-    public void resize(int width, int height) {
-        viewport.update(width, height, true);
-    }
+    public void resize(int width, int height) { viewport.update(width, height, true); }
 
     public void update() {
-
         ScreenUtils.clear(blue);
         viewport.apply();
 
@@ -97,66 +84,38 @@ public class MainMenuScreen extends InputAdapter
     }
 
     private void drawButton(Rectangle button) {
-
         // Button shadow
         shapes.setColor(Color.valueOf("10334A"));
-
-        shapes.rect(
-                button.x,
-                button.y - 7,
-                button.width,
-                button.height
-        );
+        shapes.rect(button.x, button.y - 7, button.width, button.height);
 
         // Button background
         shapes.setColor(orange);
-
-        shapes.rect(
-                button.x,
-                button.y,
-                button.width,
-                button.height
-        );
+        shapes.rect(button.x, button.y, button.width, button.height);
     }
 
-    private void drawButtonText(
-            String text, Rectangle button) {
-
+    private void drawButtonText(String text, Rectangle button) {
         font.setColor(blue);
         font.getData().setScale(3.5f);
-
         layout.setText(font, text);
 
-        float x = button.x
-                + (button.width - layout.width) / 2;
-
-        float y = button.y
-                + (button.height + layout.height) / 2;
-
+        float x = button.x + (button.width - layout.width) / 2;
+        float y = button.y + (button.height + layout.height) / 2;
         font.draw(sprites, layout, x, y);
     }
 
     @Override
-    public boolean touchDown(
-            int screenX, int screenY,
-            int pointer, int button) {
-
-        if (button != Input.Buttons.LEFT) {
-            return false;
-        }
+    public boolean touchDown(int screenX, int screenY, int pointer, int button) {
+        if (button != Input.Buttons.LEFT) return false;
 
         Vector2 position = new Vector2(screenX, screenY);
-
         viewport.unproject(position);
 
         if (playButton.contains(position.x, position.y)) {
-
             Gdx.app.postRunnable(startGame);
             return true;
         }
 
         if (exitButton.contains(position.x, position.y)) {
-
             Gdx.app.exit();
             return true;
         }
@@ -166,7 +125,6 @@ public class MainMenuScreen extends InputAdapter
 
     @Override
     public void dispose() {
-
         background.dispose();
         sprites.dispose();
         shapes.dispose();
