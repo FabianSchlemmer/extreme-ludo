@@ -30,12 +30,9 @@ public class View extends InputAdapter implements Disposable, ModelObserver {
 
     private final Palette palette;
     private DieView die;
+    private List<TileView> tiles;
     private List<PieceView> pieces;
     private List<ViewObserver> observers;
-
-    private float radius;
-    private final float borderThickness;
-    private final float connectionThickness;
 
     // Context Button
     private final float BUTTONX = 240;
@@ -43,6 +40,8 @@ public class View extends InputAdapter implements Disposable, ModelObserver {
     private final float BUTTONRADIUS = 60;
     private final String ROLL_TEXT = "Roll";
     private final String END_TURN_TEXT = "End Turn";
+
+    private final float connectionThickness = 7;
 
     protected ContextDependantButton contextButton;
 
@@ -62,14 +61,11 @@ public class View extends InputAdapter implements Disposable, ModelObserver {
         contextButton.setColor(palette.getPrimaryPlayerColor(PlayerId.P1));
 
         die = new DieView();
+        tiles = new ArrayList<>();
         pieces = new ArrayList<>();
         observers = new ArrayList<>();
 
-        // TODO: refactor into a board or tile view
-        radius = getSpacing()/3;
-        borderThickness = 4;
-        connectionThickness = 7;
-
+        createTileViews();
         createPieceViews();
     }
 
@@ -83,14 +79,6 @@ public class View extends InputAdapter implements Disposable, ModelObserver {
         return VIEW_BORDER - (y + 1) * getSpacing();
     }
 
-    // Convert from Screen space to Board space
-    public int getBoardX(float screenX) { return Math.round(screenX / getSpacing()) - 1; }
-
-    // Convert from Screen space to Board space
-    public int getBoardY(float screenY) {
-        return Math.round((VIEW_BORDER - screenY) / getSpacing()) - 1;
-    }
-
     public void resize(int width, int height) {
         viewport.update(width, height, true);
     }
@@ -99,13 +87,12 @@ public class View extends InputAdapter implements Disposable, ModelObserver {
         ScreenUtils.clear(0.867f, 0.733f, 0.533f, 1);
         viewport.apply();
 
-        radius = getSpacing()/3;
         Board board = model.getBoard();
 
         shapes.setProjectionMatrix(camera.combined);
         shapes.begin(ShapeRenderer.ShapeType.Filled);
 
-        // TODO: refactor into a Tile view
+        // TODO: refactor into a Board view
         // Draw the connections between Tiles
         for (Tile tile : board.getTiles()) {
             for (Tile next : tile.getNext()) {
@@ -118,19 +105,11 @@ public class View extends InputAdapter implements Disposable, ModelObserver {
             }
         }
 
-        // Draw Circles representing Tiles, with an outline
-        for (Tile tile : board.getTiles()) {
-            float screenX = getScreenX(tile.getX());
-            float screenY = getScreenY(tile.getY());
-            shapes.setColor(Color.BLACK);
-            shapes.circle(screenX, screenY, radius + borderThickness);
-            shapes.setColor(palette.inferTileColor(tile));
-            shapes.circle(screenX, screenY, radius);
-        }
+        for (TileView tile : tiles) tile.display(shapes);
 
         pieces.removeIf(PieceView::isDespawned);
 
-        for (PieceView piece : pieces) { piece.display(shapes); }
+        for (PieceView piece : pieces) piece.display(shapes);
 
         contextButton.draw(shapes);
 
@@ -194,16 +173,27 @@ public class View extends InputAdapter implements Disposable, ModelObserver {
                 return true;
             }
         }
-        Tile tile = model.getBoard().getTile(getBoardX(screenX), getBoardY(screenY));
-        if (tile != null && isTileOverlapping(tile, screenX, screenY)) {
-            for (ViewObserver observer : observers) observer.onTileClick(tile);
-            return true;
+
+        for (TileView tile : tiles) {
+            if (tile.isOverlapping(screenX, screenY)) {
+                for (ViewObserver observer : observers) observer.onTileClick(tile.getModel());
+                return true;
+            }
         }
 
-        if (isButtonOverlapping(screenX, screenY)) {
+        if (contextButton.isOverlapping(screenX, screenY)) {
             for (ViewObserver observer : observers) observer.onButtonClick();
         }
         return false;
+    }
+
+    protected float getSpacing() { return View.VIEW_BORDER / (float)(model.getBoard().getHeight() + 1); }
+
+    private void createTileViews() {
+        for (Tile tile : model.getBoard().getTiles()) {
+            tiles.add(new TileView(this, tile, palette.inferTileColor(tile),
+                                    getScreenX(tile.getX()), getScreenY(tile.getY())));
+        }
     }
 
     private void createPieceViews() {
@@ -211,17 +201,4 @@ public class View extends InputAdapter implements Disposable, ModelObserver {
             pieces.add(new PieceView(this, piece, palette.getPrimaryPlayerColor(piece.getOwner())));
         }
     }
-
-    // TODO: refactor into a tile view
-    private boolean isTileOverlapping(Tile tile, float screenX, float screenY) {
-        float x = getScreenX(tile.getX());
-        float y = getScreenY(tile.getY());
-        return (x - screenX) * (x - screenX) + (y - screenY) * (y - screenY) <= radius * radius;
-    }
-
-    private boolean isButtonOverlapping(int screenX, int screenY) {
-        return contextButton.isOverlapping(screenX, screenY);
-    }
-
-    private float getSpacing() { return VIEW_BORDER / (float)(model.getBoard().getHeight() + 1); }
 }
