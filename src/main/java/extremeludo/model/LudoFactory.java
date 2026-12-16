@@ -3,15 +3,15 @@ package extremeludo.model;
 public class LudoFactory {
     /// Creates the model following the basic Ludo ruleset.
     public static Model createDefault() {
-        Model model = new Model();
+        Model model = new Model(11, 11);
         setupDefaultTiles(model.getBoard());
         setupDefaultPieces(model.getBoard());
         return model;
     }
 
     private static void setupDefaultTiles(Board board) {
-        for (int y = 0; y < Board.HEIGHT; y++) {
-            for (int x = 0; x < Board.WIDTH; x++) {
+        for (int y = 0; y < board.getHeight(); y++) {
+            for (int x = 0; x < board.getWidth(); x++) {
                 if ((y < 4 || y > 6) && (x < 4 || x > 6)) continue;
 
                 board.setTile(x, y, new Tile(board, inferDefaultTileType(x, y), x, y));

@@ -19,62 +19,62 @@ import extremeludo.model.PlayerId;
 
 public class WinningScreen extends InputAdapter implements Disposable {
 
-    private final PlayerId winner;
-    private final OrthographicCamera camera;
-    private final FitViewport viewport;
-    private final ShapeRenderer shapes;
-    private final SpriteBatch sprites;
-    private final BitmapFont font;
-    private final GlyphLayout layout;
-    private final Runnable restartGame;
-    private final Runnable returnToMenu;
+    private final PlayerId WINNER;
+    private final OrthographicCamera CAMERA;
+    private final FitViewport VIEWPORT;
+    private final ShapeRenderer SHAPES;
+    private final SpriteBatch SPRITES;
+    private final BitmapFont FONT;
+    private final GlyphLayout LAYOUT;
+    private final Runnable RESTART_GAME;
+    private final Runnable RETURN_TO_MENU;
 
-    private final Rectangle restartButton = new Rectangle(200, 300, 400, 70);
+    private final Rectangle RESTART_BUTTON = new Rectangle(200, 300, 400, 70);
 
-    private final Rectangle exitButton = new Rectangle(200, 200, 400, 70);
+    private final Rectangle EXIT_BUTTON = new Rectangle(200, 200, 400, 70);
 
     public WinningScreen(PlayerId winner, Runnable restartGame, Runnable returnToMenu) {
-        this.winner = winner;
-        this.restartGame = restartGame;
-        this.returnToMenu = returnToMenu;
+        this.WINNER = winner;
+        this.RESTART_GAME = restartGame;
+        this.RETURN_TO_MENU = returnToMenu;
 
-        camera = new OrthographicCamera();
+        CAMERA = new OrthographicCamera();
 
-        viewport = new FitViewport(View.VIEW_BORDER, View.VIEW_BORDER, camera);
+        VIEWPORT = new FitViewport(View.VIEW_BORDER, View.VIEW_BORDER, CAMERA);
 
-        shapes = new ShapeRenderer();
-        sprites = new SpriteBatch();
-        font = new BitmapFont();
-        layout = new GlyphLayout();
+        SHAPES = new ShapeRenderer();
+        SPRITES = new SpriteBatch();
+        FONT = new BitmapFont();
+        LAYOUT = new GlyphLayout();
 
         resize(Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
     }
 
-    public void resize(int width, int height) { viewport.update(width, height, true); }
+    public void resize(int width, int height) { VIEWPORT.update(width, height, true); }
 
     public void update() {
         ScreenUtils.clear(0.867f, 0.733f, 0.533f, 1);
-        viewport.apply();
+        VIEWPORT.apply();
 
         // Draw buttons
-        shapes.setProjectionMatrix(camera.combined);
-        shapes.begin(ShapeRenderer.ShapeType.Filled);
+        SHAPES.setProjectionMatrix(CAMERA.combined);
+        SHAPES.begin(ShapeRenderer.ShapeType.Filled);
 
-        shapes.setColor(Color.FOREST);
-        shapes.rect(restartButton.x, restartButton.y, restartButton.width, restartButton.height);
+        SHAPES.setColor(Color.FOREST);
+        SHAPES.rect(RESTART_BUTTON.x, RESTART_BUTTON.y, RESTART_BUTTON.width, RESTART_BUTTON.height);
 
-        shapes.setColor(Color.BROWN);
-        shapes.rect(exitButton.x, exitButton.y, exitButton.width, exitButton.height);
+        SHAPES.setColor(Color.BROWN);
+        SHAPES.rect(EXIT_BUTTON.x, EXIT_BUTTON.y, EXIT_BUTTON.width, EXIT_BUTTON.height);
 
-        shapes.end();
+        SHAPES.end();
 
         // Draw text
-        sprites.setProjectionMatrix(camera.combined);
-        sprites.begin();
+        SPRITES.setProjectionMatrix(CAMERA.combined);
+        SPRITES.begin();
 
         drawCenteredText("Congratulations!", 650, 3f, Color.BLACK);
 
-        drawCenteredText("Player " + (winner.ordinal() + 1) + " wins!", 550, 4f, getWinnerColor());
+        drawCenteredText("Player " + (WINNER.ordinal() + 1) + " wins!", 550, 4f, getWinnerColor());
 
         drawCenteredText("4 points scored", 470, 2f, Color.BLACK);
 
@@ -82,26 +82,7 @@ public class WinningScreen extends InputAdapter implements Disposable {
 
         drawCenteredText("Main Menu", 245, 2f, Color.WHITE);
 
-        sprites.end();
-    }
-
-    private void drawCenteredText(String text, float y, float scale, Color color) {
-        font.getData().setScale(scale);
-        font.setColor(color);
-
-        layout.setText(font, text);
-
-        float x = (View.VIEW_BORDER - layout.width) / 2;
-        font.draw(sprites, layout, x, y);
-    }
-
-    private Color getWinnerColor() {
-        return switch (winner) {
-            case P1 -> Color.RED;
-            case P2 -> Color.BLUE;
-            case P3 -> Color.FOREST;
-            case P4 -> Color.GOLD;
-        };
+        SPRITES.end();
     }
 
     @Override
@@ -109,15 +90,15 @@ public class WinningScreen extends InputAdapter implements Disposable {
         if (button != Input.Buttons.LEFT) return false;
 
         Vector2 position = new Vector2(screenX, screenY);
-        viewport.unproject(position);
+        VIEWPORT.unproject(position);
 
-        if (restartButton.contains(position.x, position.y)) {
-            Gdx.app.postRunnable(restartGame);
+        if (RESTART_BUTTON.contains(position.x, position.y)) {
+            Gdx.app.postRunnable(RESTART_GAME);
             return true;
         }
 
-        if (exitButton.contains(position.x, position.y)) {
-            Gdx.app.postRunnable(returnToMenu);;
+        if (EXIT_BUTTON.contains(position.x, position.y)) {
+            Gdx.app.postRunnable(RETURN_TO_MENU);;
             return true;
         }
 
@@ -126,8 +107,27 @@ public class WinningScreen extends InputAdapter implements Disposable {
 
     @Override
     public void dispose() {
-        shapes.dispose();
-        sprites.dispose();
-        font.dispose();
+        SHAPES.dispose();
+        SPRITES.dispose();
+        FONT.dispose();
+    }
+
+    private void drawCenteredText(String text, float y, float scale, Color color) {
+        FONT.getData().setScale(scale);
+        FONT.setColor(color);
+
+        LAYOUT.setText(FONT, text);
+
+        float x = (View.VIEW_BORDER - LAYOUT.width) / 2;
+        FONT.draw(SPRITES, LAYOUT, x, y);
+    }
+
+    private Color getWinnerColor() {
+        return switch (WINNER) {
+            case P1 -> Color.RED;
+            case P2 -> Color.BLUE;
+            case P3 -> Color.FOREST;
+            case P4 -> Color.GOLD;
+        };
     }
 }

@@ -6,7 +6,6 @@ import com.badlogic.gdx.Gdx;
 import extremeludo.controller.Controller;
 import extremeludo.model.LudoFactory;
 import extremeludo.model.Model;
-import extremeludo.model.PlayerId;
 import extremeludo.view.MainMenuScreen;
 import extremeludo.view.View;
 import extremeludo.view.WinningScreen;
@@ -64,7 +63,7 @@ public class ExtremeLudo extends ApplicationAdapter {
     }
 
     private void showWinningScreen() {
-        winningScreen = new WinningScreen(PlayerId.P1, this::startNewGame, this::showMainMenu);
+        winningScreen = new WinningScreen(model.getWinner(), this::startNewGame, this::showMainMenu);
 
         Gdx.input.setInputProcessor(winningScreen);
     }

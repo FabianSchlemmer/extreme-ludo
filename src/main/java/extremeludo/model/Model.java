@@ -9,15 +9,15 @@ public class Model {
     private Board board;
     private List<ModelObserver> observers;
     private int rolled;
-    private final int[] points = new int[4];
+    private final int[] POINTS = new int[4];
     private PlayerId winner = null; 
-    private static final int winningPoints = 4;
+    private static final int WINNING_POINTS = 4;
     private Die die;
 
-    public Model() {
+    public Model(int width, int height) {
         state = State.TURN_START;
         currentPlayer = PlayerId.P1;
-        board = new Board(this);
+        board = new Board(this, width, height);
         observers = new ArrayList<>();
         die = new Die();
     }
@@ -50,7 +50,7 @@ public class Model {
 
     public int getRoll() { return rolled; }
 
-    public int getPoints(PlayerId player) { return points[player.ordinal()]; }
+    public int getPoints(PlayerId player) { return POINTS[player.ordinal()]; }
 
     public boolean isGameOver() { return winner != null; }
 
@@ -66,9 +66,9 @@ public class Model {
     protected void awardPoint(PlayerId player) {
         if (isGameOver()) return;
 
-        points[player.ordinal()]++;
+        POINTS[player.ordinal()]++;
 
-        if (points[player.ordinal()] >= winningPoints) {
+        if (POINTS[player.ordinal()] >= WINNING_POINTS) {
             winner = player;
             clearRoll();
 
