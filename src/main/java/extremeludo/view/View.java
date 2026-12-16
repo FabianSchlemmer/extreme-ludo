@@ -24,9 +24,9 @@ public class View extends InputAdapter implements Disposable, ModelObserver {
     private FitViewport viewport;
     private ShapeRenderer shapes;
     private SpriteBatch sprites;
-    private final BitmapFont font;
+    private final BitmapFont FONT;
 
-    private final Palette palette;
+    private final Palette PALETTE;
     private DieView die;
     private BoardView board;
     private List<ViewObserver> observers;
@@ -47,16 +47,16 @@ public class View extends InputAdapter implements Disposable, ModelObserver {
         viewport = new FitViewport(VIEW_BORDER, VIEW_BORDER, camera);
         shapes = new ShapeRenderer();
         sprites = new SpriteBatch();
-        font = new BitmapFont();
+        FONT = new BitmapFont();
 
-        palette = new PaletteBuilder().build();
+        PALETTE = new PaletteBuilder().build();
         contextButton = new ContextDependantButton(BUTTONX, BUTTONY, BUTTONRADIUS, ROLL_TEXT);
-        contextButton.setColor(palette.getPrimaryPlayerColor(PlayerId.P1));
+        contextButton.setColor(PALETTE.getPrimaryPlayerColor(PlayerId.P1));
 
         die = new DieView();
         observers = new ArrayList<>();
 
-        board = new BoardView(this, model.getBoard(), palette);
+        board = new BoardView(this, model.getBoard(), PALETTE);
         board.createTileViews();
         board.createPieceViews();
     }
@@ -88,13 +88,13 @@ public class View extends InputAdapter implements Disposable, ModelObserver {
 
         shapes.end();
 
-        font.setColor(Color.BLACK);
-        font.getData().setScale(2f);
+        FONT.setColor(Color.BLACK);
+        FONT.getData().setScale(2f);
         sprites.setProjectionMatrix(camera.combined);
         sprites.begin();
 
-        contextButton.drawButtonText(sprites, font);
-        die.drawResultText(sprites, font);
+        contextButton.drawButtonText(sprites, FONT);
+        die.drawResultText(sprites, FONT);
 
         sprites.end();
     }
@@ -103,7 +103,7 @@ public class View extends InputAdapter implements Disposable, ModelObserver {
     public void dispose() {
         shapes.dispose();
         sprites.dispose();
-        font.dispose();
+        FONT.dispose();
     }
 
     public void registerViewObserver(ViewObserver observer) { observers.add(observer); }
@@ -117,7 +117,7 @@ public class View extends InputAdapter implements Disposable, ModelObserver {
 
     @Override
     public void onTurnStart(PlayerId player) {
-        contextButton.setColor(palette.getPrimaryPlayerColor(player));
+        contextButton.setColor(PALETTE.getPrimaryPlayerColor(player));
         contextButton.setLabel(ROLL_TEXT);
     }
 
