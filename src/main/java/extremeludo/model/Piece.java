@@ -13,14 +13,12 @@ public class Piece {
     private final int spawnX;
     private final int spawnY;
 
-    protected Piece(PlayerId owner, int x, int y) {
+    protected Piece(PlayerId owner, Tile spawnTile) {
         this.owner = owner;
         observers = new ArrayList<>();
         selected = false;
-        this.x = x;
-        this.y = y;
-        this.spawnX = x;
-        this.spawnY = y;
+        this.spawnX = spawnTile.getX();
+        this.spawnY = spawnTile.getY();
     }
 
     public PlayerId getOwner() { return owner; }
