@@ -69,6 +69,8 @@ public class View extends InputAdapter implements Disposable, ModelObserver {
         radius = getSpacing()/3;
         borderThickness = 4;
         connectionThickness = 7;
+
+        createPieceViews();
     }
 
     // Convert from Board space to Screen space
@@ -157,11 +159,6 @@ public class View extends InputAdapter implements Disposable, ModelObserver {
     public void registerViewObserver(ViewObserver observer) { observers.add(observer); }
 
     @Override
-    public void onPieceSpawn(Piece piece) {
-        pieces.add(new PieceView(this, piece, palette.getPlayerColor(piece.getOwner())));
-    }
-
-    @Override
     public void onDieRoll(PlayerId player, int result) {
         die.diceStartRolling(result);
         contextButton.disable();
@@ -172,6 +169,11 @@ public class View extends InputAdapter implements Disposable, ModelObserver {
     public void onTurnStart(PlayerId player) {
         contextButton.setColor(palette.getPlayerColor(player));
         contextButton.setLabel(ROLL_TEXT);
+    }
+
+    @Override
+    public void onTurnEnd() {
+        contextButton.enable();
     }
 
     @Override
@@ -202,6 +204,12 @@ public class View extends InputAdapter implements Disposable, ModelObserver {
             for (ViewObserver observer : observers) observer.onButtonClick();
         }
         return false;
+    }
+
+    private void createPieceViews() {
+        for (Piece piece : model.getBoard().getPieces()) {
+            pieces.add(new PieceView(this, piece, palette.getPlayerColor(piece.getOwner())));
+        }
     }
 
     // TODO: refactor into a tile view

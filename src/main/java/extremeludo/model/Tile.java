@@ -96,24 +96,10 @@ public class Tile {
         };
     }
 
-    public boolean isStart(){
-        return type == Type.P1_START || type == Type.P2_START ||
-               type == Type.P3_START || type == Type.P4_START;
-    };
-
-    public boolean isStartFor(PlayerId player) {
-        return switch (player) {
-            case P1 -> type == Type.P1_START;
-            case P2 -> type == Type.P2_START;
-            case P3 -> type == Type.P3_START;
-            case P4 -> type == Type.P4_START;
-        };
-    }
-
-    public boolean isHome(){
+    public boolean isHome() {
          return type == Type.P1_HOME || type == Type.P2_HOME ||
-               type == Type.P3_HOME || type == Type.P4_HOME;
-        };
+                type == Type.P3_HOME || type == Type.P4_HOME;
+    }
 
     public boolean isHomeFor(PlayerId player) {
          return switch (player) {

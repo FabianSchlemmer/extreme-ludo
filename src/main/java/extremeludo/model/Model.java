@@ -30,17 +30,9 @@ public class Model {
         for (ModelObserver observer : observers) observer.onTurnStart(currentPlayer);
     }
 
-    public void update() {}
-
     public void registerObserver(ModelObserver observer) { observers.add(observer); }
 
     public Board getBoard() { return board; }
-
-    public void createPiece(PlayerId player, Tile tile) {
-        Piece piece = new Piece(player);
-        tile.setOccupant(piece);
-        for (ModelObserver observer : observers) observer.onPieceSpawn(piece);
-    }
 
     public void rollDie() {
         if (isGameOver() || state != State.TURN_START) return;
@@ -48,6 +40,12 @@ public class Model {
         rolled = die.roll();
         for (ModelObserver observer : observers) observer.onDieRoll(currentPlayer, rolled);
         state = State.ROLLED;
+
+        for (Piece piece : board.getPieces()) {
+            if (piece.getOwner() == currentPlayer && piece.canMove()) return;
+        }
+
+        consumeMove();
     }
 
     public int getRoll() { return rolled; }
@@ -58,7 +56,10 @@ public class Model {
 
     public PlayerId getWinner() { return winner; }
 
-    protected void setState(State state) { this.state = state; }
+    protected void consumeMove() {
+        state = State.MOVED;
+        for (ModelObserver observer : observers) observer.onTurnEnd();
+    }
 
     protected void clearRoll() { rolled = 0; }
 

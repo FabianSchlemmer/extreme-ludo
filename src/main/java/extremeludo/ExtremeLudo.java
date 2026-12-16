@@ -4,7 +4,7 @@ import com.badlogic.gdx.ApplicationAdapter;
 import com.badlogic.gdx.Gdx;
 
 import extremeludo.controller.Controller;
-import extremeludo.model.CreatePieces;
+import extremeludo.model.LudoFactory;
 import extremeludo.model.Model;
 import extremeludo.model.PlayerId;
 import extremeludo.view.MainMenuScreen;
@@ -14,7 +14,6 @@ import extremeludo.view.WinningScreen;
 public class ExtremeLudo extends ApplicationAdapter {
     private Model model;
     private View view;
-    private Controller controller;
 
     private WinningScreen winningScreen; 
     private MainMenuScreen mainMenuScreen;
@@ -54,8 +53,8 @@ public class ExtremeLudo extends ApplicationAdapter {
         if (view != null) view.dispose();
 
         // Create a completely fresh game
-        model = new Model();
-        controller = new Controller(model);
+        model = LudoFactory.createDefault();
+        Controller controller = new Controller(model);
         view = new View(model);
 
         Gdx.input.setInputProcessor(view);
@@ -66,8 +65,6 @@ public class ExtremeLudo extends ApplicationAdapter {
 
     private void showWinningScreen() {
         winningScreen = new WinningScreen(PlayerId.P1, this::startNewGame, this::showMainMenu);
-
-        CreatePieces.createHomePieces(model);
 
         Gdx.input.setInputProcessor(winningScreen);
     }
@@ -84,15 +81,10 @@ public class ExtremeLudo extends ApplicationAdapter {
     @Override
     public void render() {
         if (mainMenuScreen != null) mainMenuScreen.update();
-
         else if (model.isGameOver()) {
             if (winningScreen == null) showWinningScreen();
             winningScreen.update();
-
-        } else {
-            model.update();
-            view.update();
-        }
+        } else view.update();
     }
 
     @Override
