@@ -59,7 +59,7 @@ public class View extends InputAdapter implements Disposable, ModelObserver {
         contextButton = new ContextDependantButton(BUTTONX, BUTTONY, BUTTONRADIUS, ROLL_TEXT);
 
         palette = new PaletteBuilder().build();
-        contextButton.setColor(palette.getPlayerColor(PlayerId.P1));
+        contextButton.setColor(palette.getPrimaryPlayerColor(PlayerId.P1));
 
         die = new DieView();
         pieces = new ArrayList<>();
@@ -124,7 +124,7 @@ public class View extends InputAdapter implements Disposable, ModelObserver {
             float screenY = getScreenY(tile.getY());
             shapes.setColor(Color.BLACK);
             shapes.circle(screenX, screenY, radius + borderThickness);
-            shapes.setColor(inferTileColor(tile));
+            shapes.setColor(palette.inferTileColor(tile));
             shapes.circle(screenX, screenY, radius);
         }
 
@@ -167,7 +167,7 @@ public class View extends InputAdapter implements Disposable, ModelObserver {
 
     @Override
     public void onTurnStart(PlayerId player) {
-        contextButton.setColor(palette.getPlayerColor(player));
+        contextButton.setColor(palette.getPrimaryPlayerColor(player));
         contextButton.setLabel(ROLL_TEXT);
     }
 
@@ -208,7 +208,7 @@ public class View extends InputAdapter implements Disposable, ModelObserver {
 
     private void createPieceViews() {
         for (Piece piece : model.getBoard().getPieces()) {
-            pieces.add(new PieceView(this, piece, palette.getPlayerColor(piece.getOwner())));
+            pieces.add(new PieceView(this, piece, palette.getPrimaryPlayerColor(piece.getOwner())));
         }
     }
 
@@ -221,43 +221,6 @@ public class View extends InputAdapter implements Disposable, ModelObserver {
 
     private boolean isButtonOverlapping(int screenX, int screenY) {
         return contextButton.isOverlapping(screenX, screenY);
-    }
-
-
-    // TODO: refactor into palette
-    private Color inferTileColor(Tile tile) {
-        switch (tile.getType()) {
-            case P1_START -> {
-                return new Color(1f, 0.6f, 0.6f, 1f);
-            }
-            case P1_EXCLUSIVE, P1_HOME -> {
-                return Color.RED;
-            }
-            case P2_START -> {
-                return new Color(0.4f, 0.4f, 1f, 1f);
-            }
-            case P2_EXCLUSIVE, P2_HOME -> {
-                return Color.BLUE;
-            }
-            case P3_START -> {
-                return new Color(0.4f, 1f, 0.4f, 1f);
-            }
-            case P3_EXCLUSIVE, P3_HOME -> {
-                return Color.GREEN;
-            }
-            case P4_START -> {
-                return new Color(1f, 1f, 0.4f, 1f);
-            }
-            case P4_EXCLUSIVE, P4_HOME -> {
-                return Color.YELLOW;
-            }
-            case GOAL -> {
-                return Color.BLACK;
-            }
-            default -> {
-                return Color.WHITE;
-            }
-        }
     }
 
     private float getSpacing() { return VIEW_BORDER / (float)(model.getBoard().getHeight() + 1); }

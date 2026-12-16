@@ -6,7 +6,6 @@ import com.badlogic.gdx.Gdx;
 import extremeludo.controller.Controller;
 import extremeludo.model.LudoFactory;
 import extremeludo.model.Model;
-import extremeludo.model.PlayerId;
 import extremeludo.view.MainMenuScreen;
 import extremeludo.view.View;
 import extremeludo.view.WinningScreen;
