@@ -10,7 +10,8 @@ public class ContextDependantButton {
     private float x;
     private float y;
     private float radius;
-    private Color color;
+    private Color enabledColor;
+    private Color disabledColor;
     private String label;
     private boolean enabled;
     private GlyphLayout layout;
@@ -29,7 +30,10 @@ public class ContextDependantButton {
 
     public void enable() { enabled = true; }
 
-    public void setColor(Color color) { this.color = color; }
+    public void setColor(Color enabledColor, Color disabledColor) {
+        this.enabledColor = enabledColor;
+        this.disabledColor = disabledColor;
+    }
 
     public void setLabel(String label) {
         this.label = label;
@@ -50,7 +54,7 @@ public class ContextDependantButton {
         shapes.setColor(Color.BLACK);
         shapes.circle(x, y, radius + OUTLINEMARGIN);
 
-        shapes.setColor(enabled ? color : Color.GRAY);
+        shapes.setColor(enabled ? enabledColor : disabledColor);
         shapes.circle(x, y, radius);
     }
 

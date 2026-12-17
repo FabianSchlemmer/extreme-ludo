@@ -52,7 +52,7 @@ public class View extends InputAdapter implements Disposable, ModelObserver {
 
         PALETTE = new PaletteBuilder().build();
         contextButton = new ContextDependantButton(BUTTONX, BUTTONY, BUTTONRADIUS, ROLL_TEXT);
-        contextButton.setColor(PALETTE.getPrimaryPlayerColor(PlayerId.P1));
+        contextButton.setColor(PALETTE.getPrimaryPlayerColor(PlayerId.P1), PALETTE.getSecondaryPlayerColor(PlayerId.P1));
 
         die = new DieView();
         observers = new ArrayList<>();
@@ -112,21 +112,19 @@ public class View extends InputAdapter implements Disposable, ModelObserver {
     @Override
     public void onDieRoll(PlayerId player, int result) {
         die.diceStartRolling(result);
-        contextButton.enable();
+        contextButton.disable();
         contextButton.setLabel(MOVING_TEXT);
-        contextButton.setColor(PALETTE.getSecondaryPlayerColor(player));
     }
 
     @Override
     public void onTurnStart(PlayerId player) {
-        contextButton.setColor(PALETTE.getPrimaryPlayerColor(player));
+        contextButton.setColor(PALETTE.getPrimaryPlayerColor(player), PALETTE.getSecondaryPlayerColor(player));
         contextButton.setLabel(ROLL_TEXT);
     }
 
     @Override
-    public void onTurnEnd(PlayerId player) {
+    public void onTurnEnd() {
         contextButton.enable();
-        contextButton.setColor(PALETTE.getPrimaryPlayerColor(player));
         contextButton.setLabel(END_TURN_TEXT);
     }
 
