@@ -58,7 +58,7 @@ public class Model {
 
     protected void consumeMove() {
         state = State.MOVED;
-        for (ModelObserver observer : observers) observer.onTurnEnd();
+        for (ModelObserver observer : observers) observer.onTurnEnd(currentPlayer);
     }
 
     protected void clearRoll() { rolled = 0; }

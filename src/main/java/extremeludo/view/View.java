@@ -36,6 +36,7 @@ public class View extends InputAdapter implements Disposable, ModelObserver {
     private final float BUTTONY = 80;
     private final float BUTTONRADIUS = 60;
     private final String ROLL_TEXT = "Roll";
+    private final String MOVING_TEXT = "Moving";
     private final String END_TURN_TEXT = "End Turn";
 
     protected ContextDependantButton contextButton;
@@ -111,8 +112,9 @@ public class View extends InputAdapter implements Disposable, ModelObserver {
     @Override
     public void onDieRoll(PlayerId player, int result) {
         die.diceStartRolling(result);
-        contextButton.disable();
-        contextButton.setLabel(END_TURN_TEXT);
+        contextButton.enable();
+        contextButton.setLabel(MOVING_TEXT);
+        contextButton.setColor(PALETTE.getSecondaryPlayerColor(player));
     }
 
     @Override
@@ -122,8 +124,10 @@ public class View extends InputAdapter implements Disposable, ModelObserver {
     }
 
     @Override
-    public void onTurnEnd() {
+    public void onTurnEnd(PlayerId player) {
         contextButton.enable();
+        contextButton.setColor(PALETTE.getPrimaryPlayerColor(player));
+        contextButton.setLabel(END_TURN_TEXT);
     }
 
     @Override

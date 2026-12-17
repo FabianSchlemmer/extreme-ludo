@@ -23,7 +23,7 @@ public class Controller implements ModelObserver, ViewObserver {
     public void onTurnStart(PlayerId player) {}
 
     @Override
-    public void onTurnEnd() {}
+    public void onTurnEnd(PlayerId player) {}
 
     @Override
     public void onPieceClick(Piece piece) {
