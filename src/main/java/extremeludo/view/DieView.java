@@ -8,13 +8,12 @@ import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 
 public class DieView {
     private boolean rollingDice = false;
-    //private boolean showDiceResult = true;
-    private static int currentDiceNumber = 1; //Dice number that changes during the animation
-    private static int finalDiceNumber; // The number the user rolls
-    private static float animationTimeDice; //Interval between dice number changes.
-    private static final float animationDiceSpeed = 0.2f; //how often the dice should change number during the animation
-    private static final float animationDuration = 2f; // How long the aninmations goes on
-    private static float totalAnimationTime; //How long the animation have gone on for
+    private static int changingDiceNumber = 1;
+    private static int finalDiceNumber; 
+    private static float animationIntervalDice; 
+    private static final float DICE_ANIMATION_SPEED = 0.2f; 
+    private static final float DICE_ANIMATION_DURATION = 2f; 
+    private static float totalAnimationTime; 
 
     //Dice position
     private final float DIE_X = 560;
@@ -29,7 +28,7 @@ public class DieView {
     public void display(ShapeRenderer shapes){
         updateDiceAnimation();
 
-        drawDice(currentDiceNumber, shapes);
+        drawDice(changingDiceNumber, shapes);
     }
 
     public void drawResultText(SpriteBatch sprites, BitmapFont font){
@@ -42,8 +41,7 @@ public class DieView {
     public void diceStartRolling(int diceResult){
         finalDiceNumber = diceResult;
         rollingDice = true;
-        //showDiceResult = false;
-        animationTimeDice = 0;
+        animationIntervalDice = 0;
         totalAnimationTime = 0;
     }
 
@@ -108,21 +106,21 @@ public class DieView {
             float deltaTime = Gdx.graphics.getDeltaTime(); //Makes it so the dice changes numbers indepent from frames.
 
             totalAnimationTime += deltaTime;
-            animationTimeDice += deltaTime;
+            animationIntervalDice += deltaTime;
 
             // checks if the alloved animation duration have been reached
-            if(totalAnimationTime >= animationDuration){
-                currentDiceNumber = finalDiceNumber;
+            if(totalAnimationTime >= DICE_ANIMATION_DURATION){
+                changingDiceNumber = finalDiceNumber;
                 rollingDice = false;
                 //showDiceResult = true;
             }
 
-            else if (animationTimeDice >= animationDiceSpeed){
-                animationTimeDice = 0;
-                currentDiceNumber ++;
+            else if (animationIntervalDice >= DICE_ANIMATION_SPEED){
+                animationIntervalDice = 0;
+                changingDiceNumber ++;
 
-                if(currentDiceNumber > 6){
-                    currentDiceNumber = 1;
+                if(changingDiceNumber > 6){
+                    changingDiceNumber = 1;
                 }
             }
         }
