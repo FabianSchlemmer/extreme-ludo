@@ -70,4 +70,6 @@ public class Board {
     protected void addPiece(Piece piece) { pieces.add(piece); }
 
     protected Model getModel() { return parentModel; }
+
+    protected void removePiece(Piece piece) { pieces.remove(piece); } 
 }

@@ -31,13 +31,6 @@ public class DieView {
         drawDice(changingDiceNumber, shapes);
     }
 
-    public void drawResultText(SpriteBatch sprites, BitmapFont font){
-
-        String diceNumberText = "You rolled an: " + String.valueOf(finalDiceNumber);
-
-        font.draw(sprites, diceNumberText, DIE_X - 100, DIE_Y + 100);
-    }
-
     public void diceStartRolling(int diceResult){
         finalDiceNumber = diceResult;
         rollingDice = true;
