@@ -19,6 +19,7 @@ import extremeludo.model.PlayerId;
 
 public class WinningScreen extends InputAdapter implements Disposable {
 
+    private Palette palette;
     private final PlayerId WINNER;
     private final OrthographicCamera CAMERA;
     private final FitViewport VIEWPORT;
@@ -33,7 +34,8 @@ public class WinningScreen extends InputAdapter implements Disposable {
 
     private final Rectangle EXIT_BUTTON = new Rectangle(200, 200, 400, 70);
 
-    public WinningScreen(PlayerId winner, Runnable restartGame, Runnable returnToMenu) {
+    public WinningScreen(Palette palette, PlayerId winner,  Runnable restartGame, Runnable returnToMenu) {
+        this.palette = palette;
         this.WINNER = winner;
         this.RESTART_GAME = restartGame;
         this.RETURN_TO_MENU = returnToMenu;
@@ -74,7 +76,8 @@ public class WinningScreen extends InputAdapter implements Disposable {
 
         drawCenteredText("Congratulations!", 650, 3f, Color.BLACK);
 
-        drawCenteredText("Player " + (WINNER.ordinal() + 1) + " wins!", 550, 4f, getWinnerColor());
+        drawCenteredText("Player " + (WINNER.ordinal() + 1) + " wins!",
+                         550, 4f, palette.getPrimaryPlayerColor(WINNER));
 
         drawCenteredText("4 points scored", 470, 2f, Color.BLACK);
 
@@ -120,14 +123,5 @@ public class WinningScreen extends InputAdapter implements Disposable {
 
         float x = (View.VIEW_BORDER - LAYOUT.width) / 2;
         FONT.draw(SPRITES, LAYOUT, x, y);
-    }
-
-    private Color getWinnerColor() {
-        return switch (WINNER) {
-            case P1 -> Color.RED;
-            case P2 -> Color.BLUE;
-            case P3 -> Color.FOREST;
-            case P4 -> Color.GOLD;
-        };
     }
 }

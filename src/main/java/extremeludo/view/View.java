@@ -154,4 +154,6 @@ public class View extends InputAdapter implements Disposable, ModelObserver {
         }
         return false;
     }
+
+    public Palette getPalette() { return PALETTE; }
 }
