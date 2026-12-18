@@ -71,4 +71,6 @@ public class BoardView {
             pieces.add(new PieceView(this, piece, palette.getPrimaryPlayerColor(piece.getOwner())));
         }
     }
+
+    protected void removePiece(PieceView piece) { pieces.remove(piece); }
 }

@@ -22,7 +22,6 @@ public class PieceView implements PieceObserver {
     private Color outlineColor;
     private float x;
     private float y;
-    private boolean despawned = false;
 
     public PieceView(BoardView board, Piece piece, Color color) {
         this.board = board;
@@ -47,11 +46,10 @@ public class PieceView implements PieceObserver {
     public void onDeselect() { outlineColor = Color.BLACK; }
 
     @Override
-    public void onDespawn() { despawned = true; }
-
-    public boolean isDespawned() { return despawned; }
+    public void onDespawn() { board.removePiece(this); }
 
     public void display(ShapeRenderer shapes) {
+
         shapes.setColor(outlineColor);
         shapes.triangle(x + TRIANGLE_POINTS[0][0], y + TRIANGLE_POINTS[0][1] + 3,
                         x + TRIANGLE_POINTS[1][0] - 3, y + TRIANGLE_POINTS[1][1] - 2,

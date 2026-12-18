@@ -95,7 +95,6 @@ public class View extends InputAdapter implements Disposable, ModelObserver {
         sprites.begin();
 
         contextButton.drawButtonText(sprites, FONT);
-        die.drawResultText(sprites, FONT);
 
         sprites.end();
     }

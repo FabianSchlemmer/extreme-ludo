@@ -152,7 +152,11 @@ public class Piece {
     // helper method for despawning
     private void despawn() {
         deselect();
+
+        Board board = parentTile.getBoard();
+
         parentTile.clearOccupant();
+        board.removePiece(this);
 
         for (PieceObserver observer : observers) {
             observer.onDespawn();
