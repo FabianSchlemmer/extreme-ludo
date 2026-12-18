@@ -1,6 +1,8 @@
 package extremeludo.model;
 
-public class LudoFactory {
+public final class LudoFactory {
+    private LudoFactory() {}
+
     /// Creates the model following the basic Ludo ruleset.
     public static Model createDefault() {
         Model model = new Model(11, 11);
