@@ -63,7 +63,7 @@ public class ExtremeLudo extends ApplicationAdapter {
     }
 
     private void showWinningScreen() {
-        winningScreen = new WinningScreen(model.getWinner(), this::startNewGame, this::showMainMenu);
+        winningScreen = new WinningScreen(view.getPalette(), model.getWinner(), this::startNewGame, this::showMainMenu);
 
         Gdx.input.setInputProcessor(winningScreen);
     }
