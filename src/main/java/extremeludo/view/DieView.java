@@ -8,12 +8,12 @@ import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 
 public class DieView {
     private boolean rollingDice = false;
-    private static int changingDiceNumber = 1;
-    private static int finalDiceNumber; 
-    private static float animationIntervalDice; 
+    private int changingDiceNumber = 1;
+    private int finalDiceNumber; 
+    private float animationIntervalDice; 
     private static final float DICE_ANIMATION_SPEED = 0.2f; 
     private static final float DICE_ANIMATION_DURATION = 2f; 
-    private static float totalAnimationTime; 
+    private float totalAnimationTime; 
 
     //Dice position
     private final float DIE_X = 560;
